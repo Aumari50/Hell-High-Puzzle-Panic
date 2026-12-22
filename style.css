@@ -13,6 +13,7 @@ ol,ul{padding:0;list-style:none}
 q{quotes:"\201C" "\201D"}
 :focus{outline:none}:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
 ::selection{background:var(--btn);color:#fff}
+img{user-select:none;-webkit-user-select:none}   /* a double-click on a picture would mark it, which paints it red */
 section{scroll-margin-top:64px}
 .wrap{width:100%;max-width:1240px;margin:0 auto;padding:0 var(--pad)}
 h2{font:var(--head);font-size:clamp(34px,4.6vw,60px);letter-spacing:-.012em;text-wrap:balance}
