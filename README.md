@@ -12,11 +12,22 @@ A free panel puzzler for Windows. Seven campaigns, animated films, and a very ba
 ## Get it
 
 
-The download isn't up yet. It'll be right here, two ways: a zip you unpack and play, and a small launcher that does it for you.
+| | | |
+|---|---|---|
+| **[Download the game](https://github.com/Aumari50/Hell-High-Puzzle-Panic/releases/download/v1.0.0/HellHigh-PuzzlePanic-1.0.0.zip)** | 1.5 GB zip | Right-click it, choose *Extract All*, start **HELL HIGH - Puzzle Panic**. Runs from a USB stick, too. |
+| **[Get the launcher](https://github.com/Aumari50/Hell-High-Puzzle-Panic/releases/download/v1.0.0/HellHighLauncherSetup.exe)** | 6 MB | Downloads the game for you, tells you about updates, and repairs it if something breaks. |
+
+It's the same game both ways, and both ways share one save file. Windows 10 or 11, 64-bit.
 
 
 **[The website](https://aumari50.github.io/Hell-High-Puzzle-Panic/)** has the pictures, the cast, and a board you can play in your browser.
 
+
+### Windows will try to talk you out of it
+
+The first time, a blue window says *Windows protected your PC*. It does that with every program from a maker it hasn't met yet. Press **More info**, then **Run anyway**.
+
+Would you rather check the file first? The fingerprints (SHA-256) are on the [release page](https://github.com/Aumari50/Hell-High-Puzzle-Panic/releases/latest).
 
 
 ## What's in it
@@ -36,4 +47,4 @@ The download isn't up yet. It'll be right here, two ways: a zip you unpack and p
 
 HELL HIGH, its characters, story, art, sound and code belong to its creator. All rights reserved. The fonts, the songs, some of the voices and Microsoft's WebView2 have terms of their own: they're in `LICENSES.txt`, inside the game's folder, together with what was made with AI tools.
 
-<!-- made by pc/build/release.js: 8ea643d2eefff859 -->
+<!-- made by pc/build/release.js: ef2c7ebb3211fb9b -->
