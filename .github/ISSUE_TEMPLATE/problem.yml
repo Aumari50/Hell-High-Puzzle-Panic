@@ -1,0 +1,56 @@
+name: Something's broken
+description: A crash, a scene that stops, a match that does something it shouldn't.
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, and what did the game do? A picture helps. You can drop one in here.
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where was it?
+      options:
+        - Kendra's campaign
+        - Esther's campaign
+        - Madison's campaign
+        - Owen's campaign
+        - Felix's campaign
+        - Kendra and Esther together
+        - All five together
+        - Versus
+        - P.E.
+        - The Time Zone
+        - Weekend at Madison's
+        - The Arcade, the options or the map
+        - The launcher
+        - The website
+        - Somewhere else
+    validations:
+      required: true
+  - type: dropdown
+    id: way
+    attributes:
+      label: How did you get the game?
+      options:
+        - With the launcher
+        - The zip
+        - I don't have it yet
+  - type: input
+    id: version
+    attributes:
+      label: Which version?
+      description: In the launcher it's under the game's name. In the zip it's at the top of READ ME.txt.
+      placeholder: 1.0.0
+  - type: dropdown
+    id: windows
+    attributes:
+      label: Which Windows?
+      options:
+        - Windows 11
+        - Windows 10
+  - type: markdown
+    attributes:
+      value: Everybody can read this page, so leave your name, your address and your e-mail out of it.
