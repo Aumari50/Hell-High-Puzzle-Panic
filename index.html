@@ -55,10 +55,10 @@
     <p class="sub">A free panel puzzler for Windows. Seven campaigns, animated films, and a very bad mouth.</p>
     
     <div class="ways">
-      <span class="way off"><b>Download the game</b><i>Not up yet. Soon.</i></span>
-      <span class="way off"><b>Get the launcher</b><i>Not up yet. Soon.</i></span>
+      <a class="way red" href="https://github.com/Aumari50/Hell-High-Puzzle-Panic/releases/download/v1.0.0/HellHigh-PuzzlePanic-1.0.0.zip" data-next="zip"><b>Download the game</b><i>1.5 GB zip. Unzip it and play.</i></a>
+      <a class="way" href="https://github.com/Aumari50/Hell-High-Puzzle-Panic/releases/download/v1.0.0/HellHighLauncherSetup.exe" data-next="setup"><b>Get the launcher</b><i>6 MB. It fetches the game for you.</i></a>
     </div>
-    <p class="fine">For Windows 10 and 11 · 18+</p>
+    <p class="fine">Version 1.0.0 · Windows 10 and 11 · 18+</p>
     
     <p class="phone">It's a Windows game, and you seem to be on a phone. <button class="link" id="share">Send the link to your PC</button></p>
   </div>
@@ -108,6 +108,11 @@
       <a class="tile" href="launcher/art/puzzle-panic/shots/jukebox.jpg" data-say="The jukebox"><img src="art/shots/jukebox.jpg" width="720" height="405" alt="The jukebox with its list of tracks" loading="lazy"><h3>The Arcade</h3><p>Everybody's file, every film you've unlocked, and a jukebox with all 33 tracks.</p></a>
     </div>
     
+    <div class="files">
+      <p>It really is a folder. Every picture, song, film and script is a file of its own: <b>830 of them, 1.5 GB</b>.</p>
+      <ul><li>the program itself<span>19 files</span><span>1 MB</span></li><li>pages, scripts, styles<span>476 files</span><span>3 MB</span></li><li>art, backgrounds, scenes<span>164 files</span><span>29 MB</span></li><li>audio<span>148 files</span><span>161 MB</span></li><li>video<span>23 files</span><span>1.3 GB</span></li></ul>
+    </div>
+    
   </div>
 </section>
 
@@ -119,13 +124,13 @@
         <h3>With the launcher</h3>
         <ol><li>Download the setup and open it.</li><li>Pick Puzzle Panic and press <b>INSTALL</b>.</li><li>Have a drink. It downloads the game, checks every file and makes the shortcuts.</li></ol>
         <p>For people who like being told about updates, and a repair button for the day something breaks.</p>
-        <span class="btn plain wide off">Not up yet</span>
+        <a class="btn plain wide" href="https://github.com/Aumari50/Hell-High-Puzzle-Panic/releases/download/v1.0.0/HellHighLauncherSetup.exe" data-next="setup">Get the launcher <i>6 MB</i></a>
       </div>
       <div class="card">
         <h3>Without it</h3>
         <ol><li>Download the zip.</li><li>Right-click it and choose <b>Extract All</b>.</li><li>Open the folder and start <b>HELL HIGH - Puzzle Panic</b>.</li></ol>
         <p>For people who want a folder and nothing else. It runs from a USB stick, too.</p>
-        <span class="btn plain wide off">Not up yet</span>
+        <a class="btn red wide" href="https://github.com/Aumari50/Hell-High-Puzzle-Panic/releases/download/v1.0.0/HellHigh-PuzzlePanic-1.0.0.zip" data-next="zip">Download the game <i>1.5 GB</i></a>
       </div>
     </div>
 
@@ -134,6 +139,13 @@
         <h3>Windows will try to talk you out of it</h3>
         <p>The first time, a blue window says <q>Windows protected your PC</q>. It does that with every program from a maker it hasn't met yet, and a certificate that stops it costs money every year. This game doesn't make any.</p>
         <ol><li>Press <b>More info</b>. It's small, under the text.</li><li>Press <b>Run anyway</b>.</li></ol>
+        
+        <details>
+          <summary>Would you rather check the file first?</summary>
+          <p>Good habit. Right-click the folder with your download, open a terminal there and type this. The answer has to match the line below, letter for letter.</p>
+          <p><code>Get-FileHash "HellHigh-PuzzlePanic-1.0.0.zip"</code></p>
+          <dl><dt>HellHigh-PuzzlePanic-1.0.0.zip</dt><dd>caf8eddf2c30c57fadb78eea9ad2376cbcc8c1912dd606f20c4c383bfbbd15f6</dd><dt>HellHighLauncherSetup.exe</dt><dd>014b6bfe0e4640bdc177d8d48115f24b1aeb673b040c84c3c5fdb5601e73aea5</dd></dl>
+        </details>
         
       </div>
       <div class="blue" aria-hidden="true">
@@ -145,7 +157,7 @@
     </div>
 
     <h3 class="will">Will it run?</h3>
-    <dl class="needs"><div><dt>Windows</dt><dd>Windows 11, or Windows 10 (64-bit, 1803 or newer)</dd></div><div><dt>Memory</dt><dd>4 GB, better 8 GB</dd></div><div><dt>Graphics</dt><dd>Anything from the last ten years</dd></div><div><dt>Also</dt><dd>Microsoft Edge WebView2. Windows 11 has it, and so do most Windows 10 PCs. The game tells you if it's missing.</dd></div><div><dt>Internet</dt><dd>Only to download, and for nothing else. Online matches stay on your own Wi-Fi.</dd></div></dl>
+    <dl class="needs"><div><dt>Windows</dt><dd>Windows 11, or Windows 10 (64-bit, 1803 or newer)</dd></div><div><dt>Memory</dt><dd>4 GB, better 8 GB</dd></div><div><dt>Graphics</dt><dd>Anything from the last ten years</dd></div><div><dt>Also</dt><dd>Microsoft Edge WebView2. Windows 11 has it, and so do most Windows 10 PCs. The game tells you if it's missing.</dd></div><div><dt>Internet</dt><dd>Only to download, and for nothing else. Online matches stay on your own Wi-Fi.</dd></div><div><dt>Space</dt><dd>1.5 GB, and the same again for a moment if you unpack the zip yourself</dd></div></dl>
   </div>
 </section>
 

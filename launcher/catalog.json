@@ -1,6 +1,12 @@
 {
  "schema": 1,
- "updated": "2026-12-22T04:53:34.195Z",
+ "updated": "2026-12-22T05:53:57.741Z",
+ "launcher": {
+  "version": "1.0.0",
+  "url": "https://github.com/Aumari50/Hell-High-Puzzle-Panic/releases/download/v1.0.0/HellHighLauncherSetup.exe",
+  "size": 6664704,
+  "sha256": "014b6bfe0e4640bdc177d8d48115f24b1aeb673b040c84c3c5fdb5601e73aea5"
+ },
  "games": [
   {
    "id": "puzzle-panic",
@@ -134,7 +140,19 @@
      "code",
      "Hosting a match"
     ]
-   ]
+   ],
+   "release": {
+    "version": "1.0.0",
+    "manifest": {
+     "url": "https://github.com/Aumari50/Hell-High-Puzzle-Panic/releases/download/v1.0.0/puzzle-panic-1.0.0.json",
+     "sha256": "5768245859407ac89edfc067c3fb1284b683189090630aed0d5125df98fcf907"
+    },
+    "archive": {
+     "url": "https://github.com/Aumari50/Hell-High-Puzzle-Panic/releases/download/v1.0.0/HellHigh-PuzzlePanic-1.0.0.zip",
+     "size": 1601215656,
+     "installed": 1603390288
+    }
+   }
   },
   {
    "id": "descent",
