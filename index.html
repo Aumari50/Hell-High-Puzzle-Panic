@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>HELL HIGH: PUZZLE PANIC! Free puzzle game for Windows</title>
+<meta name="description" content="Somebody turned off every phone on Earth. Five students noticed. A free panel puzzler for Windows with seven campaigns, animated films and a very bad mouth. 18+.">
+<meta name="theme-color" content="#0e0a12">
+<meta name="rating" content="mature">
+<meta property="og:type" content="website">
+<meta property="og:title" content="HELL HIGH: PUZZLE PANIC!">
+<meta property="og:description" content="Somebody turned off every phone on Earth. Five students noticed. Free, for Windows, 18+.">
+<meta property="og:image" content="https://aumari50.github.io/Hell-High-Puzzle-Panic/art/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="preload" href="fonts/exo-2-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="first.js"></script>
+</head>
+<body>
+<a class="skip" href="#get">Skip to the downloads</a>
+
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-t">
+  <div class="gate-in" tabindex="-1">
+    <img src="launcher/art/puzzle-panic/logo.png" width="900" height="644" alt="HELL HIGH: PUZZLE PANIC!">
+    <div class="gate-q">
+      <h2 id="gate-t">This one's for adults.</h2>
+      <p>Strong language, sexual jokes, drug references, cartoon violence and politics, all of it on purpose.</p>
+      <div class="row"><button class="btn red" id="gate-yes">I'm 18 or older</button><button class="btn plain" id="gate-no">I'm not</button></div>
+    </div>
+    <div class="gate-bye" hidden>
+      <h2>Then this is where it ends.</h2>
+      <p>It'll still be here on your birthday.</p>
+      <button class="link" id="gate-back">I pressed the wrong one</button>
+    </div>
+  </div>
+</div>
+
+<header id="bar">
+  <a class="brand" href="#top"><img src="art/mark.png" width="32" height="32" alt=""><span>Hell High</span></a>
+  <nav aria-label="On this page"><a href="#try">Try it</a><a href="#cast">Cast</a><a href="#inside">Inside</a><a href="#get">Get it</a><a href="#help">Questions</a></nav>
+  <a class="btn red small" href="#get">Download</a>
+</header>
+
+<main id="top">
+<section class="hero">
+  <img class="hero-art" src="art/hero.jpg" width="1920" height="1000" alt="Kendra, Madison, Felix, Owen and Esther in front of a sky full of flying panels" fetchpriority="high">
+  <div class="wrap hero-in">
+    <h1><img src="launcher/art/puzzle-panic/logo.png" width="900" height="644" alt="HELL HIGH: PUZZLE PANIC!"></h1>
+    <p class="lead">Somebody turned off every phone on Earth. Five&nbsp;students noticed.</p>
+    <p class="sub">A free panel puzzler for Windows. Seven campaigns, animated films, and a very bad mouth.</p>
+    
+    <div class="ways">
+      <span class="way off"><b>Download the game</b><i>Not up yet. Soon.</i></span>
+      <span class="way off"><b>Get the launcher</b><i>Not up yet. Soon.</i></span>
+    </div>
+    <p class="fine">For Windows 10 and 11 · 18+</p>
+    
+    <p class="phone">It's a Windows game, and you seem to be on a phone. <button class="link" id="share">Send the link to your PC</button></p>
+  </div>
+  <canvas id="stack" aria-hidden="true"></canvas>
+</section>
+
+<section id="try" class="try">
+  <div class="wrap try-in">
+    <div class="pod">
+      <canvas id="board" width="504" height="672" tabindex="0" role="application" aria-label="A small puzzle board. Arrow keys move the cursor, Space swaps two panels, X brings up a new row." aria-describedby="board-say"></canvas>
+      <p id="board-say" aria-live="polite">Go on. Press it.</p>
+    </div>
+    <div class="try-t">
+      <h2>Here. Have a chain of five.</h2>
+      <p>Two panels next to each other trade places. Three of a kind in a line disappear, and whatever sat on top of them falls.</p>
+      <p>If what falls makes another match, that's a chain. There's one loaded on this board. Press the glowing pair once, then keep your hands off and watch.</p>
+      <p>In the game somebody's sitting on the other side, and your chain lands on their head as trash.</p>
+      <p class="keys"><span>Click or tap to swap.</span> <span>Or <kbd>Arrows</kbd> to move, <kbd>Space</kbd> to swap, <kbd>X</kbd> for a new row.</span></p>
+      <div class="row"><button class="btn plain" id="board-again">Load it again</button><button class="btn plain" id="board-more">New row</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="cast" class="cast">
+  <div class="wrap"><h2>These are the ones who noticed.</h2></div>
+  <div class="row5">
+    <button class="who on" aria-expanded="true"><img src="art/kendra.webp" width="373" height="961" alt=""><span class="who-t"><strong>Kendra Lane</strong><em>Professional misandrist</em><span class="more">She's been furious since birth, on principle. She plays like it, too: high risk, scorched earth, and the board is usually on fire by minute two.</span></span></button>
+    <button class="who" aria-expanded="false"><img src="art/esther.webp" width="422" height="962" alt="" loading="lazy"><span class="who-t"><strong>Esther Grace</strong><em>Unofficial spiritual enforcer</em><span class="more">She keeps a little notebook with a gold cross on it, and your name is in there. Patient, defensive, forgiving. She'll tell you all about the forgiving.</span></span></button>
+    <button class="who" aria-expanded="false"><img src="art/madison.webp" width="394" height="956" alt="" loading="lazy"><span class="who-t"><strong>Madison DeWitt</strong><em>Professional classist</em><span class="more">Heir to DeWitt Industries. She raises the stack like it's a stock, and wins by outspending your patience.</span></span></button>
+    <button class="who" aria-expanded="false"><img src="art/owen.webp" width="229" height="949" alt="" loading="lazy"><span class="who-t"><strong>Owen Callister</strong><em>Walking engagement farm</em><span class="more">He's been making videos since he was two years old. Fast hands, no plan. He's playing for the clip, not for the win.</span></span></button>
+    <button class="who" aria-expanded="false"><img src="art/felix.webp" width="306" height="975" alt="" loading="lazy"><span class="who-t"><strong>Felix Monroe</strong><em>The quiet kid</em><span class="more">Everybody has a theory about what goes on in his head. Ask him anything you like. He's thinking about it.</span></span></button>
+  </div>
+</section>
+
+<section id="inside" class="inside">
+  <div class="wrap">
+    <h2>What's in the folder</h2>
+    <div class="grid">
+      <a class="tile lead2" href="launcher/art/puzzle-panic/shots/chain.jpg" data-say="Esther, stage 3: a chain in progress"><img src="launcher/art/puzzle-panic/shots/chain.jpg" width="1600" height="900" alt="Esther's third match: two boards side by side, and a chain going off" loading="lazy"><h3>Matches that hit back</h3><p>Chains bury the other side in trash. The rules take a minute to learn. The CPU has been practising.</p></a>
+      <a class="tile" href="launcher/art/puzzle-panic/shots/story.jpg" data-say="The campaigns"><img src="art/shots/story.jpg" width="720" height="405" alt="The story screen with a card for every campaign" loading="lazy"><h3>Seven campaigns</h3><p>One each, then Kendra and Esther together, then all five.</p></a>
+      <a class="tile" href="launcher/art/puzzle-panic/shots/film-street.jpg" data-say="The opening film"><img src="art/shots/film-street.jpg" width="720" height="405" alt="A scene from the animated opening" loading="lazy"><h3>Animated films</h3><p>An opening, an intro for every campaign, and endings made of paper puppets.</p></a>
+      <a class="tile" href="launcher/art/puzzle-panic/shots/fighters.jpg" data-say="Eight fighters"><img src="art/shots/fighters.jpg" width="720" height="405" alt="The versus screen with eight fighters to pick from" loading="lazy"><h3>Versus</h3><p>The CPU on five difficulties, a friend next to you, or another PC on the same Wi-Fi.</p></a>
+      <a class="tile" href="launcher/art/puzzle-panic/shots/two-players.jpg" data-say="Two players, one screen"><img src="art/shots/two-players.jpg" width="720" height="405" alt="Two players on one screen" loading="lazy"><h3>Any controller</h3><p>Xbox, PlayStation and Switch pads, or two people fighting over one keyboard.</p></a>
+      <a class="tile" href="launcher/art/puzzle-panic/shots/circuit.jpg" data-say="The Circuit, in P.E."><img src="art/shots/circuit.jpg" width="720" height="405" alt="The twelve drills of the Circuit" loading="lazy"><h3>P.E.</h3><p>A marathon, twelve drills, and a fitness test that gives you a grade.</p></a>
+      <a class="tile" href="launcher/art/puzzle-panic/shots/timezone.jpg" data-say="The Time Zone"><img src="art/shots/timezone.jpg" width="720" height="405" alt="The Time Zone's seven days" loading="lazy"><h3>The Time Zone</h3><p>Seven days, seven strange sets of rules, and a clock that doesn't like you.</p></a>
+      <a class="tile" href="launcher/art/puzzle-panic/shots/weekend.jpg" data-say="Weekend at Madison's"><img src="art/shots/weekend.jpg" width="720" height="405" alt="The start screen of Weekend at Madison's" loading="lazy"><h3>Weekend at Madison's</h3><p>One weekend that goes wrong. Two of its eight endings are in, the rest are being written.</p></a>
+      <a class="tile" href="launcher/art/puzzle-panic/shots/jukebox.jpg" data-say="The jukebox"><img src="art/shots/jukebox.jpg" width="720" height="405" alt="The jukebox with its list of tracks" loading="lazy"><h3>The Arcade</h3><p>Everybody's file, every film you've unlocked, and a jukebox with all 33 tracks.</p></a>
+    </div>
+    
+  </div>
+</section>
+
+<section id="get" class="get">
+  <div class="wrap">
+    <h2>Two ways in. Same game.</h2>
+    <div class="two">
+      <div class="card">
+        <h3>With the launcher</h3>
+        <ol><li>Download the setup and open it.</li><li>Pick Puzzle Panic and press <b>INSTALL</b>.</li><li>Have a drink. It downloads the game, checks every file and makes the shortcuts.</li></ol>
+        <p>For people who like being told about updates, and a repair button for the day something breaks.</p>
+        <span class="btn plain wide off">Not up yet</span>
+      </div>
+      <div class="card">
+        <h3>Without it</h3>
+        <ol><li>Download the zip.</li><li>Right-click it and choose <b>Extract All</b>.</li><li>Open the folder and start <b>HELL HIGH - Puzzle Panic</b>.</li></ol>
+        <p>For people who want a folder and nothing else. It runs from a USB stick, too.</p>
+        <span class="btn plain wide off">Not up yet</span>
+      </div>
+    </div>
+
+    <div class="warn">
+      <div class="warn-t">
+        <h3>Windows will try to talk you out of it</h3>
+        <p>The first time, a blue window says <q>Windows protected your PC</q>. It does that with every program from a maker it hasn't met yet, and a certificate that stops it costs money every year. This game doesn't make any.</p>
+        <ol><li>Press <b>More info</b>. It's small, under the text.</li><li>Press <b>Run anyway</b>.</li></ol>
+        
+      </div>
+      <div class="blue" aria-hidden="true">
+        <strong>Windows protected your PC</strong>
+        <p>Microsoft Defender SmartScreen prevented an unrecognized app from starting. Running this app might put your PC at risk.</p>
+        <p class="mi"><u>More info</u><span class="n">1</span></p>
+        <p class="ra"><span class="n">2</span><span>Run anyway</span><span>Don't run</span></p>
+      </div>
+    </div>
+
+    <h3 class="will">Will it run?</h3>
+    <dl class="needs"><div><dt>Windows</dt><dd>Windows 11, or Windows 10 (64-bit, 1803 or newer)</dd></div><div><dt>Memory</dt><dd>4 GB, better 8 GB</dd></div><div><dt>Graphics</dt><dd>Anything from the last ten years</dd></div><div><dt>Also</dt><dd>Microsoft Edge WebView2. Windows 11 has it, and so do most Windows 10 PCs. The game tells you if it's missing.</dd></div><div><dt>Internet</dt><dd>Only to download, and for nothing else. Online matches stay on your own Wi-Fi.</dd></div></dl>
+  </div>
+</section>
+
+<section id="help" class="help">
+  <div class="wrap">
+    <h2>Fair questions</h2>
+    <details><summary>Is it really free?</summary><p>Yes. No shop, no ads, no account, nothing to subscribe to.</p></details>
+    <details><summary>Does it matter which download I take?</summary><p>No. It's the same game, and both ways share one save file, so you can switch later and lose nothing.</p></details>
+    <details><summary>Can I play against somebody online?</summary><p>Against somebody on the same Wi-Fi, with a six-digit code. Not across the internet.</p></details>
+    <details><summary>Where's my save?</summary><p>In <code>%LOCALAPPDATA%\Hell High\Puzzle Panic</code>, outside the game's folder. Removing the game never removes your progress.</p></details>
+    <details><summary>How do I get rid of it?</summary><p>With the launcher: Uninstall, like any other game. Without it: throw the folder away. If you want your progress gone as well, throw away the save folder too.</p></details>
+    <details><summary>Mac? Linux? Phone?</summary><p>This one is for Windows 10 and 11, 64-bit.</p></details>
+    <details><summary>Can I turn the swearing off?</summary><p>Press <kbd>F</kbd> in the game and every crude line is swapped for a clean one. It's still not a game for children.</p></details>
+    <details><summary>How old is everybody in this?</summary><p>Eighteen or older. All of them.</p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <img src="launcher/art/puzzle-panic/logo.png" width="900" height="644" alt="HELL HIGH: PUZZLE PANIC!" loading="lazy">
+    <p>Satire, for adults. It makes fun of everybody in it, the player included. If something here sounds like someone you know, that's between you and them.</p>
+    <p class="links"><a href="https://github.com/Aumari50/Hell-High-Puzzle-Panic">On GitHub</a><a href="https://github.com/Aumari50/Hell-High-Puzzle-Panic/releases">All versions</a><a href="https://github.com/Aumari50/Hell-High-Puzzle-Panic/issues">Something's broken</a><a href="#top">Back to the top</a></p>
+    <p class="fine">This page has no trackers and no cookies.</p>
+  </div>
+</footer>
+
+<dialog id="big" aria-label="Pictures from the game">
+  <img alt=""><p></p>
+  <button class="big-x" aria-label="Close">&#10005;</button><button class="big-a" aria-label="Previous picture">&#8249;</button><button class="big-b" aria-label="Next picture">&#8250;</button>
+</dialog>
+
+<dialog id="next" aria-labelledby="next-t">
+  <h2 id="next-t">It's on its way.</h2>
+  <div data-for="zip"><p>While it downloads, here's what's next:</p><ol><li>Right-click the zip and choose <b>Extract All</b>. Don't skip this one, it won't start from inside the zip.</li><li>Open the folder and start <b>HELL HIGH - Puzzle Panic</b>.</li><li>If Windows says it protected your PC: <b>More info</b>, then <b>Run anyway</b>.</li></ol></div>
+  <div data-for="setup"><p>It's small, so it's probably there already. What's next:</p><ol><li>Open <b>HellHighLauncherSetup.exe</b>.</li><li>If Windows says it protected your PC: <b>More info</b>, then <b>Run anyway</b>.</li><li>Press <b>INSTALL</b>. The launcher opens by itself.</li></ol></div>
+  <p class="again">Nothing happening? <a href="#">Try the download again.</a></p>
+  <button class="btn plain">Close</button>
+</dialog>
+
+<script src="board.js" defer></script>
+<script src="site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,294 @@
+{
+ "schema": 1,
+ "updated": "2026-12-22T04:53:34.195Z",
+ "games": [
+  {
+   "id": "puzzle-panic",
+   "title": "HELL HIGH: PUZZLE PANIC!",
+   "short": "Puzzle Panic",
+   "status": "out",
+   "genre": "Panel puzzler",
+   "players": "1 or 2 players",
+   "tint": "#ff2e4d",
+   "logo": 1.4,
+   "exe": "HELL HIGH - Puzzle Panic.exe",
+   "folder": "HELL HIGH - Puzzle Panic",
+   "saves": "Puzzle Panic",
+   "line": "Somebody turned off every phone on Earth. Five students noticed.",
+   "about": [
+    "Somebody turned off every phone on Earth, and the only people who noticed were five students who were already having a bad year.",
+    "Swap panels, build chains and bury the other side in trash, while a pastor's daughter explains, at length, why you specifically are going to hell.",
+    "It's a puzzle game with a story, a cast and a mouth. The rules take a minute to learn. The CPU has been practising."
+   ],
+   "features": [
+    [
+     "book",
+     "Seven campaigns",
+     "Kendra, Esther, Madison, Owen and Felix. Then Kendra and Esther together, then all five."
+    ],
+    [
+     "film",
+     "Real films",
+     "An animated opening, an intro for every campaign, paper-puppet endings, and one big finale."
+    ],
+    [
+     "users",
+     "Versus",
+     "Against the CPU on five difficulties, against somebody next to you, or against another PC on the same Wi-Fi with a six-digit code."
+    ],
+    [
+     "run",
+     "P.E.",
+     "Marathon, twelve drills in the Circuit, and a Fitness Test that gives you a grade."
+    ],
+    [
+     "clock",
+     "The Time Zone",
+     "Seven days, seven strange sets of rules, and a clock that does not like you."
+    ],
+    [
+     "home",
+     "Weekend at Madison's",
+     "One weekend that goes wrong. Two of its eight endings are in the game; the others are still being written."
+    ],
+    [
+     "music",
+     "The Arcade",
+     "Character files, every film you've unlocked, and a jukebox with all 33 tracks."
+    ],
+    [
+     "pad",
+     "Controllers",
+     "Xbox, PlayStation and Switch pads, or two people on one keyboard."
+    ]
+   ],
+   "warn": "18+. Strong language, sexual jokes, drug references, violence and politics, all of it on purpose. Every character is eighteen or older. Press F in the game to swap every crude line for a clean one.",
+   "needs": [
+    [
+     "Windows",
+     "Windows 11, or Windows 10 (64-bit, 1803 or newer)"
+    ],
+    [
+     "Memory",
+     "4 GB, better 8 GB"
+    ],
+    [
+     "Graphics",
+     "Anything from the last ten years"
+    ],
+    [
+     "Also",
+     "Microsoft Edge WebView2. Windows 11 has it, and so do most Windows 10 PCs. The game tells you if it's missing."
+    ],
+    [
+     "Internet",
+     "Only to download, and for nothing else. Online matches stay on your own Wi-Fi."
+    ]
+   ],
+   "shots": [
+    [
+     "film-street",
+     "The opening film"
+    ],
+    [
+     "chain",
+     "Esther, stage 3: a chain in progress"
+    ],
+    [
+     "map",
+     "The town of Hell High"
+    ],
+    [
+     "story",
+     "The campaigns"
+    ],
+    [
+     "two-players",
+     "Two players, one screen"
+    ],
+    [
+     "fighters",
+     "Eight fighters"
+    ],
+    [
+     "files",
+     "The character files"
+    ],
+    [
+     "circuit",
+     "The Circuit, in P.E."
+    ],
+    [
+     "jukebox",
+     "The jukebox"
+    ],
+    [
+     "timezone",
+     "The Time Zone"
+    ],
+    [
+     "film-owen",
+     "Owen, live"
+    ],
+    [
+     "code",
+     "Hosting a match"
+    ]
+   ]
+  },
+  {
+   "id": "descent",
+   "title": "HELL HIGH: DESCENT",
+   "short": "Descent",
+   "status": "soon",
+   "genre": "2D action platformer",
+   "players": "1 player",
+   "tint": "#ff7a24",
+   "logo": 3.27,
+   "saves": "Descent",
+   "state": "Two chapters built",
+   "line": "Esther kept a list of who was going to hell. She's there now.",
+   "about": [
+    "Esther kept a list. Everyone was on the list. She was very clear about who was going to hell and in what order, and she said it with a smile, in a nice dress, on a Sunday.",
+    "Well. She's there now, alone, in the exact place she spent four years describing to other people.",
+    "Run, wall-jump, dash, and hit things with a rosary that does not work until Hell has been allowed to touch it."
+   ],
+   "features": []
+  },
+  {
+   "id": "full-house",
+   "title": "HELL HIGH: FULL HOUSE",
+   "short": "Full House",
+   "status": "soon",
+   "genre": "Card action RPG",
+   "players": "1 player",
+   "tint": "#2fae83",
+   "logo": 3.89,
+   "saves": "Full House",
+   "state": "First act built",
+   "line": "One party, one tower, and five cards that were never for sale.",
+   "about": [
+    "Madison throws a party at the top of the tower her mother's company owns, and somebody leaves a note in a locked school: five cards that were never for sale. Four of them are missing. One of them is in the building.",
+    "Your deck is how you fight. A zero played on top of a nine breaks it. A zero played first loses to everything. That one rule is the entire game."
+   ],
+   "features": []
+  },
+  {
+   "id": "contagion-protocol",
+   "title": "HELL HIGH: CONTAGION PROTOCOL",
+   "short": "Contagion Protocol",
+   "status": "soon",
+   "genre": "Fighting game",
+   "players": "1 or 2 players",
+   "tint": "#a5e82f",
+   "logo": 4.75,
+   "saves": "Contagion Protocol",
+   "state": "In development",
+   "line": "All five of them, playable. The glitches are in the game on purpose.",
+   "about": [
+    "A real fighting game. Kendra, Esther, Madison, Owen, Felix: pick one, ruin somebody's afternoon.",
+    "Something is wrong with the build. Frames drop that shouldn't. Characters say lines that aren't in the script. The glitches are in the game on purpose. Or they aren't, and we're covering."
+   ],
+   "features": []
+  },
+  {
+   "id": "house-rules",
+   "title": "HELL HIGH: HOUSE RULES",
+   "short": "House Rules",
+   "status": "soon",
+   "genre": "Turn-based card RPG",
+   "players": "1 player",
+   "tint": "#e8c86a",
+   "logo": 4.38,
+   "saves": "House Rules",
+   "state": "An idea, for now",
+   "line": "Your deck is your permanent record.",
+   "about": [
+    "You don't collect cards. You accrue them. Every detention, every rumour, every thing you did at Madison's party comes back, shuffled into your hand, and it's the only thing you have to fight with.",
+    "The house is the school. The dealer never shows a face. When you lose a hand, the card leaves the deck for good."
+   ],
+   "features": []
+  }
+ ],
+ "news": [
+  {
+   "id": "pc",
+   "date": "2026-12-22",
+   "game": "puzzle-panic",
+   "kind": "Release",
+   "title": "Puzzle Panic comes to the PC",
+   "picture": "puzzle-panic/shots/film-street",
+   "lead": "A real Windows game now: its own window, its own save file, no browser needed.",
+   "body": [
+    "Puzzle Panic runs as a program of its own. You can get it with this launcher, or download the whole folder from the website and never think about a launcher again. It's the same game either way, and both use the same save file.",
+    "Inside the game's folder, everything is a separate file: every picture, song, voice line, film and script. If one of them breaks, the launcher can check them all and fetch only the broken one.",
+    "Your saves live outside the game's folder, so removing the game never removes your progress."
+   ]
+  },
+  {
+   "id": "map",
+   "date": "2026-12-17",
+   "game": "puzzle-panic",
+   "kind": "Update",
+   "title": "The town map, rebuilt",
+   "picture": "puzzle-panic/shots/map",
+   "lead": "The same nine places, in a town that finally looks like one.",
+   "body": [
+    "The whole map has been redrawn: a beach, a pier, a stadium, downtown, the hills with the sign, and traffic that really drives around in it.",
+    "All nine places are where you left them. Pick one with the arrow keys, a controller or the mouse."
+   ]
+  },
+  {
+   "id": "hard",
+   "date": "2026-12-17",
+   "game": "puzzle-panic",
+   "kind": "Update",
+   "title": "The team campaigns got mean",
+   "picture": "puzzle-panic/shots/chain",
+   "lead": "Kendra & Esther and All Five now end where the CPU stops being polite.",
+   "body": [
+    "The late stages of both team campaigns now play on NIGHTMARE. The CPU builds chains, keeps them loaded, and drops them the moment you can't answer.",
+    "Swap partners with TAB before a board is lost, not after."
+   ]
+  },
+  {
+   "id": "opening",
+   "date": "2026-12-14",
+   "game": "puzzle-panic",
+   "kind": "Film",
+   "title": "The opening film is in the game",
+   "picture": "puzzle-panic/shots/film-control",
+   "lead": "Eight and a half minutes on how five students ended up here.",
+   "body": [
+    "It plays once when you start the game, after the 18+ warning. You can pause it, turn on captions, or skip it. Keep an eye on the skip button.",
+    "Seen it already? It's on the film shelf in the Arcade."
+   ]
+  },
+  {
+   "id": "arcade",
+   "date": "2026-11-11",
+   "game": "puzzle-panic",
+   "kind": "Update",
+   "title": "The Arcade: files, films and a jukebox",
+   "picture": "puzzle-panic/shots/jukebox",
+   "lead": "Everything you've unlocked, in one loud room.",
+   "body": [
+    "Character files for all five, a gallery of every film you've earned, and a jukebox with all 33 tracks.",
+    "It's also where you save, load, and make a backup of your progress."
+   ]
+  },
+  {
+   "id": "online",
+   "date": "2026-11-10",
+   "game": "puzzle-panic",
+   "kind": "Update",
+   "title": "Versus, with a six-digit code",
+   "picture": "puzzle-panic/shots/code",
+   "lead": "Host a match, read six numbers out loud, play.",
+   "body": [
+    "Both PCs have to be on the same Wi-Fi. One of you hosts, the other types the code. That's all of it.",
+    "Eight fighters, fourteen backgrounds, and no server in between."
+   ]
+  }
+ ]
+}
