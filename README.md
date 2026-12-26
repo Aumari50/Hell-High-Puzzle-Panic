@@ -14,8 +14,8 @@ A free panel puzzler for Windows. Seven campaigns, animated films, and a very ba
 
 | | | |
 |---|---|---|
-| **[Download the game](https://github.com/Aumari50/Hell-High-Puzzle-Panic/releases/download/v1.0.0/HellHigh-PuzzlePanic-1.0.0.zip)** | 1.5 GB zip | Right-click it, choose *Extract All*, start **HELL HIGH - Puzzle Panic**. Runs from a USB stick, too. |
-| **[Get the launcher](https://github.com/Aumari50/Hell-High-Puzzle-Panic/releases/download/v1.0.0/HellHighLauncherSetup.exe)** | 6 MB | Downloads the game for you, tells you about updates, and repairs it if something breaks. |
+| **[Download the game](https://github.com/Aumari50/Hell-High-Puzzle-Panic/releases/download/v1.0.1/HellHigh-PuzzlePanic-1.0.1.zip)** | 1.6 GB zip | Right-click it, choose *Extract All*, start **HELL HIGH - Puzzle Panic**. Runs from a USB stick, too. |
+| **[Get the launcher](https://github.com/Aumari50/Hell-High-Puzzle-Panic/releases/download/v1.0.1/HellHighLauncherSetup.exe)** | 6 MB | Downloads the game for you, tells you about updates, and repairs it if something breaks. |
 
 It's the same game both ways, and both ways share one save file. Windows 10 or 11, 64-bit.
 
@@ -36,7 +36,7 @@ Would you rather check the file first? The fingerprints (SHA-256) are on the [re
 |---|---|
 | ![Two boards side by side, and a chain going off](pictures/chain.jpg) | ![The story screen with a card for every campaign](pictures/story.jpg) |
 | **Matches that hit back.** Chains bury the other side in trash. The CPU has been practising. | **Seven campaigns.** One each, then Kendra and Esther together, then all five. |
-| ![The versus screen with eight fighters to pick from](pictures/fighters.jpg) | ![The start screen of Weekend at Madison's](pictures/weekend.jpg) |
+| ![The versus screen with eight fighters to pick from](pictures/fighters.jpg) | ![Weekend at Madison's, with its eight endings to pick from](pictures/weekends.jpg) |
 | **Versus.** The CPU on five difficulties, a friend next to you, or another PC on the same Wi-Fi. | **And the rest.** P.E., the Time Zone, Weekend at Madison's, and an arcade with a jukebox. |
 
 ## Something's broken?
@@ -47,4 +47,4 @@ Would you rather check the file first? The fingerprints (SHA-256) are on the [re
 
 HELL HIGH, its characters, story, art, sound and code belong to its creator. All rights reserved. The fonts, the songs, some of the voices and Microsoft's WebView2 have terms of their own: they're in `LICENSES.txt`, inside the game's folder, together with what was made with AI tools.
 
-<!-- made by pc/build/release.js: ef2c7ebb3211fb9b -->
+<!-- made by pc/build/release.js: f556059e62ebccfe -->
