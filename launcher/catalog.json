@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "updated": "2026-12-26T23:54:17.156Z",
+ "updated": "2026-12-27T12:09:16.048Z",
  "launcher": {
   "version": "1.0.0",
-  "url": "https://github.com/Aumari50/Hell-High-Puzzle-Panic/releases/download/v1.0.1/HellHighLauncherSetup.exe",
-  "size": 6664704,
-  "sha256": "014b6bfe0e4640bdc177d8d48115f24b1aeb673b040c84c3c5fdb5601e73aea5"
+  "url": "https://github.com/Aumari50/Hell-High-Puzzle-Panic/releases/download/v1.1.0/HellHighLauncherSetup.exe",
+  "size": 6830080,
+  "sha256": "be7e92fc437eb6b36b48fc4381aef3a4b5b89b175a038aef1f1afccab100b82e"
  },
  "games": [
   {
@@ -40,7 +40,7 @@
     [
      "users",
      "Versus",
-     "Against the CPU on five difficulties, against somebody next to you, or against another PC on the same Wi-Fi with a six-digit code."
+     "Against the CPU on five difficulties, against somebody next to you, against a friend in another house with a six-digit code, or against whoever is looking for a match."
     ],
     [
      "run",
@@ -88,7 +88,7 @@
     ],
     [
      "Internet",
-     "Only to download, and for nothing else. Online matches stay on your own Wi-Fi."
+     "To download it, and for online matches. Everything else works without."
     ]
    ],
    "shots": [
@@ -142,19 +142,19 @@
     ],
     [
      "code",
-     "Hosting a match"
+     "Hosting an online match"
     ]
    ],
    "release": {
-    "version": "1.0.1",
+    "version": "1.1.0",
     "manifest": {
-     "url": "https://github.com/Aumari50/Hell-High-Puzzle-Panic/releases/download/v1.0.1/puzzle-panic-1.0.1.json",
-     "sha256": "3c971b0be7ca8508d7e9d298b86ff434e9703a9bb9a5852ec5514bfc5c61ed67"
+     "url": "https://github.com/Aumari50/Hell-High-Puzzle-Panic/releases/download/v1.1.0/puzzle-panic-1.1.0.json",
+     "sha256": "1e0e81c2dd4132544791f2e1ab41a72287233b3ca261675b231ecf6ba3ca588a"
     },
     "archive": {
-     "url": "https://github.com/Aumari50/Hell-High-Puzzle-Panic/releases/download/v1.0.1/HellHigh-PuzzlePanic-1.0.1.zip",
-     "size": 1729829653,
-     "installed": 1733151489
+     "url": "https://github.com/Aumari50/Hell-High-Puzzle-Panic/releases/download/v1.1.0/HellHigh-PuzzlePanic-1.1.0.zip",
+     "size": 1729833806,
+     "installed": 1733165311
     }
    }
   },
@@ -233,6 +233,21 @@
   }
  ],
  "news": [
+  {
+   "id": "online-5",
+   "date": "2026-12-27",
+   "game": "puzzle-panic",
+   "kind": "Update",
+   "title": "Online, between any two houses",
+   "picture": "puzzle-panic/shots/online",
+   "lead": "Host, join, or find a match. Nothing to start first, nothing to set up.",
+   "body": [
+    "Online matches used to need the same Wi-Fi. Now the two of you can be anywhere. HOST GAME gives you a six-digit code, your friend types it under JOIN GAME, and that's it.",
+    "Nobody around? FIND A MATCH looks for somebody who is looking too, gives you both thirty seconds to pick a fighter, and starts a best of three. Strangers never see your name, and there's no chat to ruin your evening.",
+    "Your own board reacts the moment you press a key, however far away the other one is. And if somebody's internet drops out for a few seconds, the match waits.",
+    "You both need this version. Older ones can't play against it."
+   ]
+  },
   {
    "id": "weekends",
    "date": "2026-12-26",
@@ -323,8 +338,8 @@
    "picture": "puzzle-panic/shots/code",
    "lead": "Host a match, read six numbers out loud, play.",
    "body": [
-    "Both PCs have to be on the same Wi-Fi. One of you hosts, the other types the code. That's all of it.",
-    "Eight fighters, fourteen backgrounds, and no server in between."
+    "One of you hosts, the other types the code. That's all of it. Eight fighters, fourteen backgrounds.",
+    "This first version only worked on one Wi-Fi. Since 1.1.0 it works between any two houses."
    ]
   }
  ]
