@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>The blog · HELL HIGH: PUZZLE PANIC!</title>
+<meta name="description" content="How Hell High: Puzzle Panic got made: the SHOWDOWN update and three looks behind the scenes, with the bloopers left in. 18+.">
+<meta name="theme-color" content="#0e0a12">
+<meta name="rating" content="mature">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Hell High blog">
+<meta property="og:description" content="How the game got made, with the bloopers left in.">
+<meta property="og:image" content="https://aumari50.github.io/Hell-High-Puzzle-Panic/blog/art/showdown-2-0-0/art/banner.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="preload" href="../fonts/exo-2-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<script src="../first.js"></script>
+</head>
+<body>
+<a class="skip" href="#posts">Skip to the posts</a>
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-t">
+  <div class="gate-in" tabindex="-1">
+    <img src="../launcher/art/puzzle-panic/logo.png" width="900" height="644" alt="HELL HIGH: PUZZLE PANIC!">
+    <div class="gate-q">
+      <h2 id="gate-t">This one's for adults.</h2>
+      <p>Strong language, sexual jokes, drug references, cartoon violence and politics, all of it on purpose.</p>
+      <div class="row"><button class="btn red" id="gate-yes">I'm 18 or older</button><button class="btn plain" id="gate-no">I'm not</button></div>
+    </div>
+    <div class="gate-bye" hidden>
+      <h2>Then this is where it ends.</h2>
+      <p>It'll still be here on your birthday.</p>
+      <button class="link" id="gate-back">I pressed the wrong one</button>
+    </div>
+  </div>
+</div>
+<header id="bar" class="solid">
+  <a class="brand" href="../"><img src="../art/mark.png" width="32" height="32" alt=""><span>Hell High</span></a>
+  <nav aria-label="On the website"><a href="../">The game</a><a href="./" aria-current="page">Blog</a><a href="../#help">Questions</a></nav>
+  <a class="btn red small" href="../#get">Download</a>
+</header>
+
+<main id="posts" class="blog all">
+  <div class="wrap">
+    <h1>How it got made</h1>
+    <p class="say">Four long reads, with the bloopers left in. They're from October 2026, when the game was still being built, so some of it looks different by now.</p>
+    <div class="posts">
+      <a class="post lead3" href="showdown-2-0-0.html"><img src="art/cards/showdown-2-0-0.webp" width="1200" height="675" alt="Kendra and Esther on either side of the new logo, the old one crossed out" loading="lazy"><span><strong>The SHOWDOWN update</strong><em>Oct 16, 2026</em><i>A new engine, new panels, every menu rebuilt. There's a slider, so you can hold the old game next to the new one and feel sorry for it.</i></span></a>
+      <a class="post" href="behind-the-scenes-part-1.html"><img src="art/cards/behind-the-scenes-part-1.webp" width="1200" height="675" alt="The title screen, half finished picture, half blueprint" loading="lazy"><span><strong>Behind the scenes 1: the look</strong><em>Oct 17, 2026</em><i>Model sheets, the script room, a painted planet, and the bloopers.</i></span></a>
+      <a class="post" href="behind-the-scenes-part-2.html"><img src="art/cards/behind-the-scenes-part-2.webp" width="1200" height="675" alt="The story screen, half finished picture, half blueprint" loading="lazy"><span><strong>Behind the scenes 2: the menus</strong><em>Oct 17, 2026</em><i>Paint your own Earth, take the menus apart, and meet the font that was wrong.</i></span></a>
+      <a class="post" href="behind-the-scenes-part-3.html"><img src="art/cards/behind-the-scenes-part-3.webp" width="1200" height="675" alt="A match, half as you see it, half as the engine sees it" loading="lazy"><span><strong>Behind the scenes 3: the gameplay</strong><em>Oct 17, 2026</em><i>One chain, tick by tick, and what the CPU looks at before it buries you.</i></span></a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <img src="../launcher/art/puzzle-panic/logo.png" width="900" height="644" alt="HELL HIGH: PUZZLE PANIC!" loading="lazy">
+    <p>Satire, for adults. It makes fun of everybody in it, the player included.</p>
+    <p class="links"><a href="../">The game</a><a href="../#get">Download</a><a href="https://github.com/Aumari50/Hell-High-Puzzle-Panic">On GitHub</a></p>
+    <p class="fine">This page has no trackers and no cookies.</p>
+  </div>
+</footer>
+<script src="gate.js" defer></script>
+</body>
+</html>

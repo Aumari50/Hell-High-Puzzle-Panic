@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Behind the Scenes · Part 3 · Hell High</title>
+<meta name="description" content="Hell High: Puzzle Panic — Behind the Scenes, Part 3. The gameplay: the board engine tick by tick, a chain under X-ray, the rules as numbers, inside the CPU, the tests, and a little of the old board.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='12' height='12' rx='3' fill='%2319c2b6'/%3E%3Crect x='17' y='3' width='12' height='12' rx='3' fill='%23e8642a'/%3E%3Crect x='3' y='17' width='12' height='12' rx='3' fill='%23d8d02e'/%3E%3Crect x='17' y='17' width='12' height='12' rx='3' fill='%237a5cf0'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0e0a12">
+<meta name="rating" content="mature">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Behind the scenes 3: the gameplay · Hell High">
+<meta property="og:description" content="One chain, tick by tick, and what the CPU looks at before it buries you.">
+<meta property="og:image" content="https://aumari50.github.io/Hell-High-Puzzle-Panic/blog/art/bts-part-3/banner.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="post.css">
+<script src="../first.js"></script>
+<style>
+/* =====================================================================
+   HELL HIGH: PUZZLE PANIC — BEHIND THE SCENES, PART 3: THE GAMEPLAY
+   Every frame here was captured from the real engine (sd.engine, stepped
+   one tick at a time with sd.battle.pump), and every X-ray was drawn from
+   that engine's own block objects at the same tick.
+   ===================================================================== */
+:root{
+  --desk:#0d0b16; --ink:#f1eefb; --mute:#b9b3cf; --dim:#8a84a3; --line:rgba(255,255,255,.1);
+  --paper:#f4efe3; --pen:#d4001c; --bp:#0b2350; --bpl:#8fe3ff; --gold:#ffd84a;
+  --k:#d8202f; --e:#ff7ac0;
+  --s1:#2a96cc; --s2:#c2860c; --s3:#e0569a; --s4:#4fae2e;   /* validated on #0d0b16 */
+  --nav-h:56px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 14px);-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:500 17px/1.65 "Exo 2",system-ui,sans-serif;overflow-x:hidden;
+  background:radial-gradient(70% 45% at 10% 0%,rgba(216,32,47,.16),transparent 70%),radial-gradient(60% 40% at 90% 30%,rgba(37,90,254,.16),transparent 70%),var(--desk)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(143,227,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(143,227,255,.035) 1px,transparent 1px);background-size:32px 32px}
+img{max-width:100%;display:block}
+a{color:var(--bpl)}a:hover{color:#fff}
+button{font:inherit;color:inherit}
+code{font:400 .86em/1 "JetBrains Mono",monospace;color:var(--gold);background:rgba(255,255,255,.07);padding:1px 6px;border-radius:5px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;z-index:200;background:var(--gold);color:#120726;padding:8px 14px;border-radius:10px;font-weight:800;text-decoration:none}.skip:focus{top:12px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.sec{position:relative;padding:110px 0 30px}
+.kicker{font:400 24px/1 VT323,monospace;letter-spacing:.14em;color:var(--bpl);margin:0 0 10px;text-transform:uppercase}
+.kicker b{font-weight:400;color:var(--gold)}
+h2.big{margin:0 0 18px;font:700 clamp(38px,5.8vw,78px)/1.02 Fredoka,sans-serif;color:#fff;text-shadow:0 5px 0 rgba(0,0,0,.35)}
+h2.big em{font-style:normal;font-family:"Permanent Marker",cursive;color:#ff5a6a;font-size:.6em;display:inline-block;transform:rotate(-4deg) translateY(-.2em);margin-left:.2em;text-shadow:none}
+h3.mid{margin:46px 0 12px;font:700 clamp(26px,3vw,38px)/1.1 Fredoka;color:#fff}
+.lede{font-size:clamp(18px,1.6vw,21px);color:#e2def2;max-width:68ch;margin:0 0 30px}
+p{max-width:70ch}
+.hand{font:700 28px/1.05 Caveat,cursive;color:var(--gold)}
+.btn{display:inline-flex;align-items:center;gap:.5em;padding:.6em 1.4em .66em;border-radius:999px;border:0;cursor:pointer;text-decoration:none;font:700 17px/1 Fredoka,sans-serif;letter-spacing:.04em;color:#fff;
+  -webkit-text-stroke:4px #0f2a8a;paint-order:stroke;background:linear-gradient(180deg,#7aa6ff,#2f5ef0 55%,#1c3cc0);box-shadow:0 5px 0 #10237a,0 10px 22px rgba(0,0,30,.5),inset 0 2px 0 rgba(255,255,255,.5);transition:transform .12s}
+.btn:hover{transform:translateY(-2px);color:#fff}.btn:active{transform:translateY(3px)}
+.btn.red{background:linear-gradient(180deg,#ff8a8a,#e8101e 55%,#a3000f);-webkit-text-stroke-color:#5a0008;box-shadow:0 5px 0 #5a0008,0 10px 22px rgba(0,0,30,.5),inset 0 2px 0 rgba(255,255,255,.45)}
+.btn.sm{font-size:14px;padding:.5em 1em .55em;-webkit-text-stroke-width:3.5px}
+.btn[aria-pressed="true"]{background:linear-gradient(180deg,#fff2a8,#fcd23a 50%,#e2a40c);-webkit-text-stroke-color:#8a4b00;box-shadow:0 5px 0 #7a4200,inset 0 2px 0 rgba(255,255,255,.6)}
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+.js .rv.d1{transition-delay:.08s}.js .rv.d2{transition-delay:.16s}.js .rv.d3{transition-delay:.24s}
+.shot{position:relative;margin:0;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 0 0 3px rgba(255,255,255,.85),0 0 0 7px rgba(10,8,24,.9),0 18px 40px rgba(0,0,0,.55)}
+.shot img{width:100%;height:auto;cursor:zoom-in}
+.shot figcaption{padding:11px 15px 13px;background:#100e18;font-size:15px;color:#ddd}
+.shot figcaption b{display:block;font:400 19px/1 VT323,monospace;letter-spacing:.08em;color:var(--gold);margin-bottom:3px}
+.paper{position:relative;background:var(--paper);color:#1d1d1d;box-shadow:0 22px 40px rgba(0,0,0,.5)}
+.tape{position:absolute;width:120px;height:30px;background:rgba(255,246,200,.62);box-shadow:0 1px 3px rgba(0,0,0,.25);z-index:3}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media (max-width:900px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.g2,.g3{grid-template-columns:minmax(0,1fr)}}
+.card{padding:20px 20px 18px;border-radius:18px;background:#141222;box-shadow:inset 0 0 0 2px rgba(143,227,255,.14)}
+.card b.t{display:block;font:700 20px/1.2 Fredoka;color:#fff;margin-bottom:6px}
+.card p{margin:0;font-size:15.5px;color:#d6d1ea}
+
+/* hero (the same seam as Parts 1 and 2) */
+.hero{position:relative;width:100%;height:min(56.25vw,100svh);min-height:420px;overflow:hidden;background:#000;user-select:none;touch-action:pan-y}
+.hero .lyr{position:absolute;inset:0}
+.hero .lyr img{width:100%;height:100%;object-fit:cover;max-width:none}
+.hero .paperedge{filter:drop-shadow(-7px 0 7px rgba(0,0,0,.6))}
+.hero .paperedge div{position:absolute;inset:0;background:var(--paper)}
+.hero .tag{position:absolute;top:18px;z-index:6;padding:7px 16px 5px;border-radius:9px;font:400 clamp(18px,2vw,28px)/1 VT323,monospace;letter-spacing:.14em;border:3px solid #fff;pointer-events:none}
+.hero .tag.f{left:18px;background:var(--k);color:#fff}.hero .tag.w{right:18px;background:var(--bp);color:var(--bpl);border-color:var(--bpl)}
+.slate{position:absolute;z-index:7;left:50%;bottom:3%;width:min(540px,62vw);transform:translateX(-50%) rotate(-3deg);filter:drop-shadow(0 18px 22px rgba(0,0,0,.6));pointer-events:none}
+.slate .top{height:clamp(30px,3vw,56px);border-radius:8px 8px 0 0;background:repeating-linear-gradient(135deg,#111 0 34px,#f4f4f4 34px 68px);border:3px solid #111;transform-origin:0 100%;transform:rotate(-7deg);animation:clap 3.6s ease-in-out 1.8s 1 both}
+@keyframes clap{0%,55%{transform:rotate(-24deg)}62%{transform:rotate(0)}70%{transform:rotate(-3deg)}100%{transform:rotate(-7deg)}}
+.slate .body{background:#141414;border:3px solid #111;border-radius:0 0 10px 10px;padding:clamp(8px,1vw,14px) clamp(12px,1.4vw,20px);color:#f4f4f4}
+.slate .t1{font:700 clamp(16px,2vw,32px)/1 Fredoka}
+.slate .t2{font:900 italic clamp(12px,1.4vw,23px)/1.2 "Exo 2";color:var(--gold);letter-spacing:.08em;margin-top:3px}
+.slate .row{display:grid;grid-template-columns:repeat(4,1fr);margin-top:10px;border-top:2px solid #f4f4f4}
+.slate .row div{padding:5px 8px 1px;border-right:2px solid #f4f4f4;font:400 clamp(11px,1vw,16px)/1.1 VT323;letter-spacing:.1em;color:#aaa}
+.slate .row div:last-child{border-right:0}
+.slate .row b{display:block;font:700 clamp(16px,1.8vw,28px)/1.05 Caveat;color:#fff;letter-spacing:0}
+.hero input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;z-index:8;-webkit-appearance:none;appearance:none}
+.hero input::-webkit-slider-thumb{-webkit-appearance:none;width:80px;height:3000px}
+.grip{position:absolute;z-index:6;top:50%;left:var(--p,50%);width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;background:var(--paper);border:4px solid #1d1d1d;box-shadow:0 8px 20px rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;font:400 30px/1 "Permanent Marker";color:#1d1d1d;pointer-events:none}
+.hint{position:absolute;z-index:6;top:calc(50% + 42px);left:var(--p,50%);transform:translateX(-50%);font:700 26px/1 Caveat;color:#fff;text-shadow:0 2px 6px #000;white-space:nowrap;pointer-events:none;transition:opacity .4s}
+.hero.touched .hint{opacity:0}
+@media (max-width:700px){.hero{height:auto;aspect-ratio:4/5}.grip{width:48px;height:48px;margin:-24px 0 0 -24px;font-size:22px}}
+.nav{position:fixed;left:0;right:0;top:0;z-index:50;height:var(--nav-h);display:flex;align-items:center;gap:14px;padding:0 16px;background:rgba(12,10,20,.95);border-bottom:3px solid var(--k);transform:translateY(-110%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.nav.show{transform:none}
+.nav .home{flex:none;display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font:700 18px/1 Fredoka}
+.nav .home i{display:grid;grid-template-columns:1fr 1fr;gap:2px;width:28px;height:28px}
+.nav .home i b{border-radius:3px}
+.nav ul{list-style:none;display:flex;gap:4px;margin:0;padding:0;overflow-x:auto;scrollbar-width:none;flex:1}
+.nav ul::-webkit-scrollbar{display:none}
+.nav a.lk{display:block;padding:7px 12px 6px;border-radius:6px;text-decoration:none;color:#ddd;font:400 19px/1 VT323;letter-spacing:.1em;white-space:nowrap}
+.nav a.lk:hover{background:rgba(255,255,255,.1);color:#fff}
+.nav a.lk.on{background:var(--k);color:#fff}
+@media (max-width:700px){.nav .home span{display:none}}
+
+/* intro */
+.intro{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:38px;align-items:start}
+.memo{padding:32px 32px 26px;transform:rotate(-.6deg)}
+.memo .hd{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #1d1d1d;padding-bottom:8px;margin-bottom:14px;font:400 15px/1.3 "Special Elite"}
+.memo .hd b{font:700 26px/1 Fredoka}
+.memo p{font:400 16.5px/1.6 "Special Elite",monospace;margin:0 0 12px}
+.memo .sig{font:700 30px/1 Caveat;color:var(--pen)}
+.memo .tape{left:40%;top:-14px;transform:rotate(-3deg)}
+.eps{display:grid;gap:12px}
+.ep{display:grid;grid-template-columns:70px minmax(0,1fr);gap:14px;align-items:center;padding:14px 16px;border-radius:16px;background:#141222;box-shadow:inset 0 0 0 2px var(--line);text-decoration:none;color:#ddd}
+.ep b{display:block;font:700 19px/1.15 Fredoka;color:#fff}.ep small{font-size:14px;color:var(--mute)}
+.ep .n{display:flex;align-items:center;justify-content:center;height:60px;border-radius:12px;background:#222;font:400 30px/1 VT323;color:#aaa}
+.ep.now{box-shadow:inset 0 0 0 3px var(--k),0 0 26px rgba(216,32,47,.25)}.ep.now .n{background:var(--k);color:#fff}
+.stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:40px}
+.stat{padding:16px 14px 12px;border-radius:16px;background:var(--bp);box-shadow:inset 0 0 0 2px rgba(143,227,255,.3)}
+.stat b{display:block;font:700 34px/1 Fredoka;color:#fff}
+.stat small{display:block;margin-top:6px;font:400 17px/1.1 VT323;letter-spacing:.06em;color:var(--bpl)}
+@media (max-width:1000px){.intro{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:520px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* the board inspector */
+.board{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:30px;align-items:start}
+.cmp{position:relative;aspect-ratio:504/974;max-width:420px;border-radius:14px;overflow:hidden;--p:50%;user-select:none;box-shadow:0 0 0 3px #fff,0 0 0 7px #0b0b1a,0 26px 50px rgba(0,0,0,.6)}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cmp .fin{clip-path:inset(0 0 0 var(--p))}
+.cmp .line{position:absolute;top:0;bottom:0;left:var(--p);width:4px;margin-left:-2px;background:#fff;box-shadow:0 0 12px rgba(0,0,0,.6);pointer-events:none}
+.cmp .t{position:absolute;bottom:14px;z-index:3;font:400 20px/1 VT323;letter-spacing:.12em;padding:5px 10px 4px;border-radius:8px;border:2px solid #fff;pointer-events:none}
+.cmp .t.a{left:12px;background:var(--bp);color:var(--bpl);border-color:var(--bpl)}.cmp .t.b{right:12px;background:var(--k);color:#fff}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;z-index:4;-webkit-appearance:none;appearance:none}
+.cmp input::-webkit-slider-thumb{-webkit-appearance:none;width:70px;height:2000px}
+.legend{display:grid;gap:8px;margin:0 0 20px;padding:0;list-style:none}
+.legend li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center;font-size:15px;color:#d6d1ea}
+.legend li span{font:700 14px/1 "JetBrains Mono";padding:6px 8px;border-radius:7px;background:#000;text-align:center}
+.fields{padding:18px 20px;border-radius:14px;background:#090a12;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);font:400 13.5px/1.7 "JetBrains Mono",monospace;color:#cfd6e6;overflow-x:auto}
+.fields .k{color:#c792ea}.fields .n{color:#f78c6c}.fields .c{color:#6a7799;font-style:italic}
+@media (max-width:900px){.board{grid-template-columns:minmax(0,1fr)}.cmp{margin:0 auto}}
+
+/* the tick */
+.tick{counter-reset:s;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.tick li{counter-increment:s;list-style:none;position:relative;padding:14px 14px 12px 50px;border-radius:14px;background:#141222;box-shadow:inset 0 0 0 2px var(--line);font-size:14.5px;color:#d6d1ea}
+.tick li::before{content:counter(s);position:absolute;left:12px;top:12px;width:28px;height:28px;border-radius:8px;background:var(--k);color:#fff;font:700 15px/28px Fredoka;text-align:center}
+.tick li b{display:block;font:700 16px/1.2 Fredoka;color:#fff;margin-bottom:3px}
+.tick ol{margin:0;padding:0}
+@media (max-width:1000px){.tick{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.tick{grid-template-columns:minmax(0,1fr)}}
+.ed{border-radius:12px;overflow:hidden;background:#0f111a;box-shadow:0 20px 40px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.12);font:400 14px/1.6 "JetBrains Mono",monospace;color:#cfd6e6}
+.ed .bar{height:34px;background:#1b1e2c;display:flex;align-items:center;gap:7px;padding:0 14px;font-size:12.5px;color:#8a93ad;white-space:nowrap;overflow:hidden}
+.ed .bar i{flex:none;width:11px;height:11px;border-radius:50%;background:#ff5f57}.ed .bar i+i{background:#febc2e}.ed .bar i+i+i{background:#28c840}
+.ed .bar span{margin-left:8px;overflow:hidden;text-overflow:ellipsis}
+.ed pre{margin:0;padding:14px 16px 18px;overflow-x:auto}
+.ed .ln{color:#4a5270;display:inline-block;width:40px;user-select:none}
+.ed .why{padding:10px 16px 14px;border-top:1px solid #23273a;font:700 22px/1.15 Caveat;color:var(--gold)}
+.ed .k{color:#c792ea}.ed .n{color:#f78c6c}.ed .c{color:#6a7799;font-style:italic}.ed .fn{color:#82aaff}.ed .s{color:#c3e88d}
+
+/* the filmstrip player */
+.player{padding:24px;border-radius:26px;background:#090812;box-shadow:inset 0 0 0 2px rgba(216,32,47,.3),0 30px 60px rgba(0,0,0,.5)}
+.panes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.panes.two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:620px;margin:0 auto}
+.pane{position:relative;border-radius:10px;overflow:hidden;background:#000;box-shadow:0 0 0 2px rgba(255,255,255,.7)}
+.pane .f{width:100%;aspect-ratio:252/487;background-repeat:no-repeat;image-rendering:auto}
+.pane span{position:absolute;left:8px;top:8px;font:400 17px/1 VT323;letter-spacing:.1em;padding:3px 7px;border-radius:5px;background:rgba(0,0,0,.7);color:#fff}
+.pane.x span{color:var(--bpl)}
+.pctl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;margin-top:16px}
+.pctl .bt{display:flex;gap:6px}
+.pctl input{width:100%;accent-color:#ff5a6a}
+.pctl .tc{font:400 22px/1 VT323;letter-spacing:.06em;color:#fff;min-width:92px;text-align:right}
+.tl{position:relative;height:16px;margin:8px 0 0;border-radius:8px;overflow:hidden;display:flex;gap:2px}
+.tl i{display:block;height:100%}
+.tlkey{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px;font:400 17px/1 VT323;letter-spacing:.06em;color:var(--mute)}
+.tlkey i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.pcap{margin:14px 0 0;min-height:3.4em;padding:12px 16px;border-radius:12px;background:#141222;font-size:16px;color:#eee;max-width:none}
+.pcap b{font:400 20px/1 VT323;letter-spacing:.06em;color:var(--gold);margin-right:8px}
+@media (max-width:900px){.panes{grid-template-columns:repeat(2,minmax(0,1fr))}.pctl{grid-template-columns:minmax(0,1fr)}.pctl .tc{text-align:left}}
+
+/* charts */
+.chart{position:relative;padding:18px 18px 10px;border-radius:18px;background:#141222;box-shadow:inset 0 0 0 2px var(--line)}
+.chart h4{margin:0 0 2px;font:700 19px/1.2 Fredoka;color:#fff}
+.chart .sub{margin:0 0 8px;font-size:14px;color:var(--mute)}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart svg text{font:400 15px VT323,monospace;fill:#a59fbe;letter-spacing:.04em}
+.chart svg .lab{fill:#f1eefb}
+.tip{position:absolute;pointer-events:none;z-index:5;padding:6px 10px 5px;border-radius:8px;background:#000;box-shadow:0 0 0 1px rgba(255,255,255,.3);font:400 17px/1.15 VT323;letter-spacing:.04em;color:#fff;white-space:nowrap;opacity:0;transition:opacity .1s}
+.tip.on{opacity:1}
+.tip b{font-weight:400;color:var(--gold)}
+details.tbl{margin-top:6px}
+details.tbl summary{cursor:pointer;font:400 17px/1 VT323;letter-spacing:.08em;color:var(--bpl);padding:6px 0}
+details.tbl table{width:100%;border-collapse:collapse;font:400 13px/1.5 "JetBrains Mono";color:#ccc;margin-top:6px}
+details.tbl td,details.tbl th{padding:3px 6px;border-bottom:1px solid var(--line);text-align:right}
+details.tbl th{color:var(--mute);font-weight:400}
+.mini{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media (max-width:1000px){.mini{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.mini{grid-template-columns:minmax(0,1fr)}}
+.rules{width:100%;border-collapse:separate;border-spacing:0 6px}
+.rules td{padding:12px 14px;background:#141222;font-size:15.5px;color:#d6d1ea}
+.rules td:first-child{border-radius:12px 0 0 12px;font:700 17px/1.2 Fredoka;color:#fff;width:28%}
+.rules td:nth-child(2){font:400 24px/1 VT323;color:var(--gold);white-space:nowrap;width:18%}
+.rules td:last-child{border-radius:0 12px 12px 0}
+@media (max-width:700px){.rules td{display:block;width:auto!important;border-radius:0!important}.rules tr td:first-child{border-radius:12px 12px 0 0!important}.rules tr td:last-child{border-radius:0 0 12px 12px!important;margin-bottom:8px}}
+
+/* terminal */
+.term{border-radius:12px;overflow:hidden;background:#05060a;box-shadow:0 20px 40px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.14)}
+.term .bar{height:34px;background:#1b1e2c;display:flex;align-items:center;gap:7px;padding:0 14px;font:400 12.5px "JetBrains Mono";color:#8a93ad}
+.term .bar i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.term .bar i+i{background:#febc2e}.term .bar i+i+i{background:#28c840}
+.term pre{margin:0;padding:16px 18px 20px;font:400 14.5px/1.6 "JetBrains Mono",monospace;color:#d6dbe8;white-space:pre-wrap;min-height:420px}
+.term .ok{color:#4fd06a}.term .h{color:#fff;font-weight:700}.term .p{color:var(--bpl)}
+.term .cur{display:inline-block;width:9px;height:17px;background:#d6dbe8;vertical-align:-3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* the old board */
+.old{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:30px;align-items:center;padding:28px;border-radius:24px;background:repeating-linear-gradient(135deg,rgba(255,216,74,.05) 0 14px,transparent 14px 28px),#100f1c;box-shadow:inset 0 0 0 2px rgba(255,216,74,.25)}
+.old .pair{display:grid;gap:12px}
+.old .shot{filter:sepia(.25) saturate(.85)}
+@media (max-width:860px){.old{grid-template-columns:minmax(0,1fr)}}
+
+/* wrap card */
+.wrapup{position:relative;margin-top:60px;padding:70px 30px;border-radius:24px;text-align:center;overflow:hidden;background:#0a0812;box-shadow:inset 0 0 0 2px rgba(255,255,255,.1)}
+.wrapup::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 2px,transparent 2px 5px)}
+.wrapup h2{position:relative;margin:0 0 10px;font:400 clamp(44px,7vw,96px)/1 "Permanent Marker";color:#fff;transform:rotate(-3deg)}
+.wrapup p{position:relative;margin:0 auto 22px;color:var(--mute)}
+.wrapup .links{position:relative;display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+footer{margin-top:60px;padding:40px 0 40px;text-align:center}
+footer p{margin:0 auto 12px;max-width:72ch;color:var(--mute);font-size:14.5px}
+.lb{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:rgba(5,4,10,.95);padding:30px 70px}
+.lb[hidden]{display:none}
+.lb figure{margin:0;max-width:min(1700px,100%);display:flex;flex-direction:column;align-items:center}
+.lb img{max-width:100%;max-height:calc(100vh - 130px);border-radius:10px;box-shadow:0 0 0 3px #fff}
+.lb figcaption{margin-top:14px;color:#fff;font-size:15px;text-align:center}
+.lb button{position:absolute;border:3px solid #fff;background:#222;color:#fff;width:50px;height:50px;border-radius:50%;cursor:pointer;font:700 24px/1 Fredoka}
+.lb .x{top:16px;right:16px}.lb .pv{left:12px;top:50%;margin-top:-25px}.lb .nx{right:12px;top:50%;margin-top:-25px}
+@media (max-width:640px){.lb{padding:70px 10px}.lb .pv,.lb .nx{top:auto;bottom:14px}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+  .js .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-t">
+  <div class="gate-in" tabindex="-1">
+    <img src="../launcher/art/puzzle-panic/logo.png" width="900" height="644" alt="HELL HIGH: PUZZLE PANIC!">
+    <div class="gate-q">
+      <h2 id="gate-t">This one's for adults.</h2>
+      <p>Strong language, sexual jokes, drug references, cartoon violence and politics, all of it on purpose.</p>
+      <div class="row"><button class="btn red" id="gate-yes">I'm 18 or older</button><button class="btn plain" id="gate-no">I'm not</button></div>
+    </div>
+    <div class="gate-bye" hidden>
+      <h2>Then this is where it ends.</h2>
+      <p>It'll still be here on your birthday.</p>
+      <button class="link" id="gate-back">I pressed the wrong one</button>
+    </div>
+  </div>
+</div>
+<div class="hh-strip"><a class="hh-home" href="../"><img src="../art/mark.png" width="26" height="26" alt="">Hell High</a><a href="./">All posts</a><span>Written in October 2026, while the game was still being built. Some of it looks different by now.</span><a class="hh-get" href="../#get">Get the game</a></div>
+<a class="skip" href="#intro">Skip to the article</a>
+
+<!-- ============================ HERO ============================ -->
+<header class="hero" id="top" style="--p:50%">
+  <div class="lyr"><img src="art/bts-part-3/hero-final.webp" alt="A real SHOWDOWN match: Kendra's board mid-chain, the ×2 counter showing"></div>
+  <div class="lyr paperedge"><div id="edgeLyr"></div></div>
+  <div class="lyr" id="wipLyr"><img src="art/bts-part-3/hero-wip.webp" alt="The same tick under X-ray: the pods as wireframes, every block labelled with its engine state, the engine's own header, code and notes"></div>
+  <span class="tag f">FINAL</span><span class="tag w">BEHIND THE SCENES</span>
+  <div class="grip" aria-hidden="true">⇔</div>
+  <div class="hint" aria-hidden="true">drag me ↔</div>
+  <div class="slate" aria-hidden="true"><div class="top"></div><div class="body"><div class="t1">HELL HIGH: PUZZLE PANIC</div><div class="t2">BEHIND THE SCENES · PART 3</div>
+    <div class="row"><div>SCENE<b>The Match</b></div><div>TAKE<b>3</b></div><div>TICK<b>701</b></div><div>DIR.<b>Puzzler</b></div></div></div></div>
+  <input type="range" min="0" max="100" step="0.2" value="50" id="seam" aria-label="Drag between the real match and its X-ray">
+</header>
+
+<nav class="nav" id="nav" aria-label="Sections">
+  <a class="home" href="#top"><i><b style="background:#19c2b6"></b><b style="background:#e8642a"></b><b style="background:#d8d02e"></b><b style="background:#7a5cf0"></b></i><span>BTS · PART 3</span></a>
+  <ul>
+    <li><a class="lk" href="#intro">PART 3</a></li>
+    <li><a class="lk" href="#board">THE BOARD</a></li>
+    <li><a class="lk" href="#tick">THE TICK</a></li>
+    <li><a class="lk" href="#chain">A CHAIN</a></li>
+    <li><a class="lk" href="#numbers">THE NUMBERS</a></li>
+    <li><a class="lk" href="#cpu">THE CPU</a></li>
+    <li><a class="lk" href="#tests">THE TESTS</a></li>
+    <li><a class="lk" href="#old">THE OLD BOARD</a></li>
+  </ul>
+</nav>
+
+<main>
+<!-- ============================ INTRO ============================ -->
+<section class="sec" id="intro">
+  <div class="wrap">
+    <p class="kicker rv">BEHIND THE SCENES · <b>PART 3</b></p>
+    <h2 class="big rv">THE GAMEPLAY <em>under X-ray</em></h2>
+    <div class="intro">
+      <div class="paper memo rv">
+        <span class="tape"></span>
+        <div class="hd"><b>MEMO</b><span>RE: what actually happens<br>when you swap two panels</span></div>
+        <p>The finale: the board itself. For this part we didn't screenshot the game playing. We stopped it, and ran it forward one tick at a time, sixty to the second, photographing every step. Then, for every photo, we drew what the engine <i>thinks</i> is on the board: each block's timers, its chain slot, whether it's hanging, falling or about to vanish.</p>
+        <p>You'll see one chain from the first match to the garbage landing on the other side, the order of everything that happens in a single tick, the rules as real numbers, the CPU scoring every swap it could make, and the test that checks all of it.</p>
+        <p>And, at the very end, a little of the board this one replaced.</p>
+        <span class="sig">— the Hell High studio</span>
+      </div>
+      <div class="eps">
+        <a class="ep" href="behind-the-scenes-part-1.html"><span class="n">01</span><span><b>Part 1 · The look</b><small>model sheets, turnarounds, script, wireframes</small></span></a>
+        <a class="ep" href="behind-the-scenes-part-2.html"><span class="n">02</span><span><b>Part 2 · The Earth, the menus &amp; the words</b><small>the painters, the shells, options, type</small></span></a>
+        <div class="ep now"><span class="n">03</span><span><b>Part 3 · The gameplay</b><small>you are here</small></span></div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat rv"><b data-count="60">60</b><small>TICKS A SECOND</small></div>
+      <div class="stat rv d1"><b data-count="731">731</b><small>LINES OF ENGINE</small></div>
+      <div class="stat rv d2"><b data-count="308">308</b><small>LINES OF CPU</small></div>
+      <div class="stat rv d3"><b data-count="40">40</b><small>FIELDS PER BLOCK</small></div>
+      <div class="stat rv"><b data-count="140">140</b><small>FRAMES CAPTURED</small></div>
+      <div class="stat rv d1"><b data-count="56279">56,279</b><small>TICKS IN ONE TEST RUN</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ THE BOARD ============================ -->
+<section class="sec" id="board">
+  <div class="wrap">
+    <p class="kicker rv">DEPT. 01 · <b>THE BOARD</b></p>
+    <h2 class="big rv">THE BOARD IS A LIST <em>of objects</em></h2>
+    <p class="lede rv">A board is six columns by eleven rows, plus the incoming row underneath (row −1). Every panel is an object that lives in exactly one cell and carries its own timers. Drag across: left of the line is the game, right of it is the same tick as the engine sees it.</p>
+    <div class="board">
+      <div class="cmp rv" id="cBoard">
+        <img src="art/bts-part-3/stills/chain-xray.webp" alt="Kendra's board at tick 676, X-ray">
+        <img class="fin" src="art/bts-part-3/stills/chain-real.webp" alt="Kendra's board at tick 676, as rendered">
+        <div class="line"></div><span class="t a">X-RAY</span><span class="t b">GAME</span>
+        <input type="range" min="0" max="100" step="0.2" value="50" aria-label="Drag between the X-ray and the game">
+      </div>
+      <div class="rv d1">
+        <h3 class="mid" style="margin-top:0">READING THE X-RAY</h3>
+        <ul class="legend">
+          <li><span style="color:#ff6b7a">CLR 63</span><div>clearing: ticks until the block is removed. <b>#2/3</b> is its place in the pop order.</div></li>
+          <li><span style="color:#5ef0ff">HANG 8</span>the block under it vanished; it hangs this many ticks, then falls.</li>
+          <li><span style="color:#9cff6b">FALL</span>dropping one cell a tick, in lock-step with everything stacked on it.</li>
+          <li><span style="color:#c79bff">LAND</span>just stopped. This is the moment a block can start a chain.</li>
+          <li><span style="color:#ffd84a">SWAP 3</span>mid-swap: four ticks, and it can't match until it's done.</li>
+          <li><span style="color:#06152f;background:#ffd84a">S1</span>its chain slot. Everything that falls out of a clear inherits that clear's slot.</li>
+        </ul>
+        <div class="fields"><span class="c">/* 10-engine.js — mkBlock(): one panel */</span>
+{id, <span class="k">c</span>:colour, x, y, g:garbage, ghost, m:matchable, chk,
+ kill, dying, <span class="k">fts</span>:fallAt, sw, swTs, swGhost,
+ <span class="k">chain</span>:slot, tcf, <span class="k">killTs</span>, popT, <span class="k">popI</span>, popN, popChain,
+ revTs, revAllTs, fake, revIdx, revChain, flashT,
+ <span class="k">landT</span>, born, rm, …}  <span class="c">// 40+ fields</span></div>
+      </div>
+    </div>
+    <div class="g3" style="margin-top:30px">
+      <div class="card rv"><b class="t">Falling is timestamped</b><p>When the cell under a block empties, it and everything stacked on it get a fall time: now + the hang. Until then they hang and can't be swapped; after it they drop together, one cell a tick.</p></div>
+      <div class="card rv d1"><b class="t">Swaps leave a ghost</b><p>A swap takes four ticks. The blocks change cells at once and only the drawing slides; a block swapped into a gap leaves a GHOST behind so nothing above falls early.</p></div>
+      <div class="card rv d2"><b class="t">Chains are slots</b><p>Every clear opens a slot. Blocks that fall out of it inherit it. If they land in a match, the slot's link count goes up: that's a chain. When nothing carries the slot any more, it's over, and only then does the garbage go out.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ THE TICK ============================ -->
+<section class="sec" id="tick">
+  <div class="wrap">
+    <p class="kicker rv">DEPT. 02 · <b>THE LOOP</b></p>
+    <h2 class="big rv">ONE TICK, IN ORDER <em>60 times a second</em></h2>
+    <p class="lede rv"><code>sdTick(B)</code> runs once per board per sixtieth of a second, always in the same order. The order matters: a block that lands this tick is only checked for matches after the fall step, which is why landing is when chains happen.</p>
+    <ol class="tick">
+      <li class="rv"><b>Count down</b>READY 3 · 2 · 1 for the first 240 ticks; input is thrown away.</li>
+      <li class="rv d1"><b>The CPU acts</b>If this board is the CPU, it thinks or presses something.</li>
+      <li class="rv d2"><b>Input</b>Cursor moves and swaps from the queue.</li>
+      <li class="rv d3"><b>Rise</b>The stack creeps up by a fraction of a row.</li>
+      <li class="rv"><b>Win / lose checks</b>The line game, then the topped-out grace: 70 ticks in versus.</li>
+      <li class="rv d1"><b>Timers</b>Swaps finish, clears expire, garbage reveals.</li>
+      <li class="rv d2"><b>Fall</b>Hanging blocks start dropping; falling blocks move a cell.</li>
+      <li class="rv d3"><b>Can it rise?</b>Not while anything clears or falls.</li>
+      <li class="rv"><b>Top &amp; danger</b>Is the stack at the ceiling? Which columns dance?</li>
+      <li class="rv d1"><b>Matches</b>Everything that matched this tick becomes one clear and one slot.</li>
+      <li class="rv d2"><b>Send garbage</b>Queued garbage drops into the well.</li>
+      <li class="rv d3"><b>Bookkeeping</b>Slots lose carriers; landings and hangs are queued for next time.</li>
+    </ol>
+    <div class="ed rv" style="margin-top:24px"><div class="bar"><i></i><i></i><i></i><span>tools/showdown/10-engine.js — sdTick(), the game tick proper</span></div><pre><span class="c">/* --- the game tick proper --- */</span>
+<span class="k">const</span> list=B.blocks.<span class="fn">slice</span>().<span class="fn">sort</span>((a,b)=>a.y-b.y||a.x-b.x);
+<span class="fn">timerTick</span>(B,list);
+<span class="fn">fallTick</span>(B,list);
+<span class="k">if</span>(B.t>=B.clearUntil) B.clearing=<span class="k">false</span>;
+B.canRise=!B.clearing&&!B.topped&&!B.shouldFall&&!<span class="fn">anyFalling</span>(B);
+<span class="fn">checkTop</span>(B);
+<span class="fn">dangerScan</span>(B);
+<span class="fn">checkMatches</span>(B,B.blocks.<span class="fn">slice</span>());
+<span class="fn">sendQueue</span>(B);</pre><div class="why">sorted bottom-up, every tick, so falls happen in the right order.</div></div>
+  </div>
+</section>
+
+<!-- ============================ ONE CHAIN ============================ -->
+<section class="sec" id="chain">
+  <div class="wrap">
+    <p class="kicker rv">DEPT. 03 · <b>THE BIG ONE</b></p>
+    <h2 class="big rv">ONE CHAIN, TICK BY TICK <em>300 ticks</em></h2>
+    <p class="lede rv">We planted a two-link chain on Kendra's board and photographed both boards every five ticks: the game on the left, the engine's own state on the right, for Kendra and then for Esther, who's about to receive the garbage. Scrub it, play it, step it.</p>
+    <div class="player rv" id="pChain">
+      <div class="panes">
+        <div class="pane"><div class="f" data-strip="chain-real"></div><span>KENDRA · GAME</span></div>
+        <div class="pane x"><div class="f" data-strip="chain-xray"></div><span>KENDRA · X-RAY</span></div>
+        <div class="pane"><div class="f" data-strip="garb-real"></div><span>ESTHER · GAME</span></div>
+        <div class="pane x"><div class="f" data-strip="garb-xray"></div><span>ESTHER · X-RAY</span></div>
+      </div>
+      <div class="pctl">
+        <div class="bt"><button class="btn sm" data-a="prev" aria-label="Previous frame">◀</button><button class="btn sm" data-a="play" aria-pressed="false">▶ PLAY</button><button class="btn sm" data-a="next" aria-label="Next frame">▶</button><button class="btn sm" data-a="slow" aria-pressed="false">¼×</button></div>
+        <input type="range" min="0" max="59" value="0" aria-label="Frame">
+        <div class="tc">t 576</div>
+      </div>
+      <div class="tl" id="tlChain"></div>
+      <div class="tlkey"><span><i style="background:#ff5a6a"></i>CLEAR 1</span><span><i style="background:#5ef0ff"></i>HANG</span><span><i style="background:#ffd84a"></i>CLEAR 2 · CHAIN ×2</span><span><i style="background:#b9a6ff"></i>GARBAGE TO ESTHER</span></div>
+      <p class="pcap" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ THE NUMBERS ============================ -->
+<section class="sec" id="numbers">
+  <div class="wrap">
+    <p class="kicker rv">DEPT. 04 · <b>THE RULES</b></p>
+    <h2 class="big rv">THE RULES ARE NUMBERS <em>all of them</em></h2>
+    <p class="lede rv">Everything that makes the game feel the way it does is a number in a table: how long a swap takes, how long a block hangs, how fast the stack climbs, what a chain is worth. These are the real values, straight out of the engine.</p>
+    <table class="rules rv">
+      <tr><td>The countdown</td><td>240 ticks</td><td>READY 3 at tick 60, 2 at 120, 1 at 180, GO at 239.</td></tr>
+      <tr><td>A swap</td><td>4 ticks</td><td>The blocks can't match until it's finished.</td></tr>
+      <tr><td>The hang</td><td>11 / 8 / 5</td><td>Ticks a block hangs before it falls, by difficulty.</td></tr>
+      <tr><td>A clear</td><td>58 + 10 × N</td><td>Ticks a clear of N blocks lives before they're gone.</td></tr>
+      <tr><td>Topped out</td><td>70 / 6 ticks</td><td>Grace at the ceiling before you lose, versus / solo.</td></tr>
+      <tr><td>The garbage</td><td>6 × links</td><td>One full-width slab, a row per extra link, plus a strip per 4+ combo.</td></tr>
+    </table>
+    <div class="g2" style="margin-top:26px">
+      <div class="chart rv" id="chRise"><h4>The rise: seconds per row</h4><p class="sub">Speed level 1 to 50. Level 1 climbs a row every 16 s; level 50 every 0.45 s.</p></div>
+      <div class="chart rv d1" id="chChain"><h4>What a chain is worth</h4><p class="sub">Points for a chain of length 2 to 13.</p></div>
+      <div class="chart rv" id="chCombo"><h4>What a combo is worth</h4><p class="sub">Points for clearing 4 to 20 blocks at once (32 jumps to 15,000).</p></div>
+      <div class="chart rv d1" id="chFreeze"><h4>Stop time from a chain</h4><p class="sub">Seconds the stack stops rising after a chain, solo modes only.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ THE CPU ============================ -->
+<section class="sec" id="cpu">
+  <div class="wrap">
+    <p class="kicker rv">DEPT. 05 · <b>THE OPPONENT</b></p>
+    <h2 class="big rv">INSIDE THE CPU <em>it's thinking</em></h2>
+    <p class="lede rv">The CPU keeps a flat copy of the board. It tries every legal swap, settles the copy instantly, and scores what's left. If nothing beats doing nothing, it looks a swap deeper: one, two, then three. Each level has a chain it's <i>aiming</i> for, and any board that falls short of the aim is worth a thousand points less. That's why a good CPU waits.</p>
+    <div class="board">
+      <div class="cmp rv" id="cCpu">
+        <img src="art/bts-part-3/stills/cpu-heat.webp" alt="The CPU's view of Esther's board: every legal swap coloured by what it produces, and its best plan numbered">
+        <img class="fin" src="art/bts-part-3/stills/cpu-real.webp" alt="Esther's board as rendered">
+        <div class="line"></div><span class="t a">CPU VIEW</span><span class="t b">GAME</span>
+        <input type="range" min="0" max="100" step="0.2" value="50" aria-label="Drag between the CPU's view and the game">
+      </div>
+      <div class="rv d1">
+        <h3 class="mid" style="margin-top:0">EVERY SWAP IT COULD MAKE</h3>
+        <p>Each pill sits between the two blocks a swap would exchange, coloured by what that one swap does once the board settles: <b style="color:#8aa0bf">·</b> nothing, <b style="color:#5ef0ff">CLR</b> a clear, <b style="color:#ffd84a">×2</b> a chain. The numbered boxes are the plan the real search picked, two swaps deep. These were computed by the CPU's own functions on the real board at that tick.</p>
+        <div class="ed"><div class="bar"><i></i><i></i><i></i><span>tools/showdown/20-cpu.js — simEval()</span></div><pre><span class="k">let</span> s=(low&&tall)?<span class="n">0</span>:<span class="n">1000</span>;
+<span class="k">if</span>(tall) s-=<span class="n">50</span>*rowN;
+<span class="k">if</span>(P.maxChain>=mc) s+=<span class="n">2</span>*cs*cs;   <span class="c">// chains, squared</span>
+<span class="k">if</span>(P.maxChain>mc) s-=<span class="n">1000</span>;       <span class="c">// short of the aim</span>
+s-=<span class="n">10</span>*garb;</pre><div class="why">short of its aim? minus a thousand. so it keeps looking.</div></div>
+      </div>
+    </div>
+    <h3 class="mid rv">WATCH IT THINK</h3>
+    <div class="player rv" id="pCpu">
+      <div class="panes two">
+        <div class="pane"><div class="f" data-strip="cpu-real"></div><span>ESTHER · CPU LV 30</span></div>
+        <div class="pane x"><div class="f" data-strip="cpu-heat"></div><span>ITS VIEW</span></div>
+      </div>
+      <div class="pctl">
+        <div class="bt"><button class="btn sm" data-a="prev" aria-label="Previous frame">◀</button><button class="btn sm" data-a="play" aria-pressed="false">▶ PLAY</button><button class="btn sm" data-a="next" aria-label="Next frame">▶</button><button class="btn sm" data-a="slow" aria-pressed="false">¼×</button></div>
+        <input type="range" min="0" max="39" value="0" aria-label="Frame">
+        <div class="tc">t 976</div>
+      </div>
+      <p class="pcap" aria-live="polite"></p>
+    </div>
+    <h3 class="mid rv">FIFTY-ONE LEVELS, FIVE CURVES</h3>
+    <p class="rv">Every CPU level reads five curves: the chain it aims for, how many actions a cursor step and a swap cost, and how often it throws a plan away for a random swap. Level 1 dawdles and fumbles; level 51 does neither.</p>
+    <div class="mini">
+      <div class="chart rv" id="cpChain"><h4>Chain it aims for</h4><p class="sub">links, by level</p></div>
+      <div class="chart rv d1" id="cpMove"><h4>Cost of a step</h4><p class="sub">actions per cursor move</p></div>
+      <div class="chart rv d2" id="cpSwap"><h4>Cost of a swap</h4><p class="sub">actions per swap</p></div>
+      <div class="chart rv d3" id="cpRand"><h4>Random swaps</h4><p class="sub">% of plans thrown away</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ THE TESTS ============================ -->
+<section class="sec" id="tests">
+  <div class="wrap">
+    <p class="kicker rv">DEPT. 06 · <b>QUALITY CONTROL</b></p>
+    <h2 class="big rv">THE TEST <em>npm run sdtest</em></h2>
+    <p class="lede rv">Nobody can play 56,000 ticks by hand every time something changes. So a headless test does it: random matches with the board's rules checked on every single tick, the CPU ladder (higher levels must beat lower ones), and the rise and score tables compared against their exact values. This is its real output.</p>
+    <div class="g2">
+      <div class="term rv"><div class="bar"><i></i><i></i><i></i>&nbsp;&nbsp;hell-high — node tools/showdown-test.js</div><pre id="term"></pre></div>
+      <div class="rv d1">
+        <div class="card" style="margin-bottom:14px"><b class="t">Invariants, every tick</b><p>Every block is in exactly one cell, every cell holds at most one block, no slot has fewer carriers than zero, nothing hangs forever. 56,279 ticks, zero violations.</p></div>
+        <div class="card" style="margin-bottom:14px"><b class="t">The ladder</b><p>Level 20 against level 4 must win; level 40 against level 12 must win. 3–1 and 4–0, with ×4 chains on both sides.</p></div>
+        <div class="card"><b class="t">The tables</b><p>Speed 1 must rise a row in 16.000 s, speed 50 in 0.448 s, and every score must match its table. If one number drifts, the run fails.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ THE OLD BOARD ============================ -->
+<section class="sec" id="old">
+  <div class="wrap">
+    <p class="kicker rv">DEPT. 07 · <b>THE ARCHIVE</b></p>
+    <h2 class="big rv">THE OLD BOARD <em>just a little</em></h2>
+    <div class="old rv">
+      <div>
+        <p>Before 2.0, every campaign played on the classic engine, the one the hub was built on. Same idea, different rules: its own panel art, its own timings, its own opponent. It isn't gone. One switch (<code>window.HH_SD_OFF</code>) brings it back in any campaign.</p>
+        <p class="hand">it walked so SHOWDOWN could run.</p>
+      </div>
+      <div class="pair">
+        <figure class="shot"><img class="z" src="art/showdown-2-0-0/shots/camp_old_vs.webp" alt="Kendra's campaign on the classic engine" loading="lazy"><figcaption><b>KENDRA · CLASSIC ENGINE</b>The board before SHOWDOWN.</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="wrapup rv">
+      <h2>THAT'S A WRAP</h2>
+      <p>Three parts, from the line art to the last tick. Thanks for watching the studio work.</p>
+      <div class="links"><a class="btn red" href="../#get">GET THE GAME</a><a class="btn" href="behind-the-scenes-part-1.html">PART 1</a><a class="btn" href="behind-the-scenes-part-2.html">PART 2</a><a class="btn" href="showdown-2-0-0.html">THE SHOWDOWN UPDATE</a><a class="btn" href="art/bts-part-3/banner.jpg" download>⬇ THE BANNER</a><a class="btn" href="./">ALL POSTS</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>HELL HIGH is a Chaotic 8 production. 18+. Every frame on this page was captured from the real engine, stepped one tick at a time; every X-ray was drawn from that engine's own state at the same tick.</p>
+  </div>
+</footer>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Image viewer">
+  <button class="x" id="lbX" aria-label="Close">✕</button><button class="pv" id="lbP" aria-label="Previous">‹</button>
+  <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+  <button class="nx" id="lbN" aria-label="Next">›</button>
+</div>
+
+<script src="behind-the-scenes-part-3.js"></script>
+<script src="gate.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+/* What the website adds to a post: the question about the age, and the way back. The posts have a look of their own, so nothing in here may reach further than these two. */
+#gate{display:none;position:fixed;inset:0;z-index:2000;place-items:center;overflow:auto;background:radial-gradient(90% 90% at 50% 0,#3a1026,#0e0a12 70%);padding:28px 20px;color:#f3eef9;font:400 17px/1.6 "Segoe UI",system-ui,sans-serif;text-align:center}
+.ask #gate{display:grid}.ask body{overflow:hidden}
+#gate .gate-in{width:min(560px,100%);outline:none}#gate .gate-in>img{display:block;width:min(330px,70vw);height:auto;max-height:38vh;object-fit:contain;margin:0 auto 26px}
+#gate h2{font:700 clamp(30px,6vw,44px)/1.05 Fredoka,sans-serif;letter-spacing:0;color:#fff;margin:0;text-shadow:none;-webkit-text-stroke:0}
+#gate p{font:inherit;letter-spacing:0;color:#bdb3cd;margin:16px auto 28px;max-width:44ch}
+#gate .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+#gate button{all:unset;box-sizing:border-box;cursor:pointer;min-width:190px;padding:14px 20px;border-radius:10px;font:700 18px/1.2 Fredoka,sans-serif;color:#fff;text-align:center;background:#2b2139;box-shadow:inset 2px 2px 0 rgba(255,255,255,.2),inset -2px -3px 0 rgba(0,0,0,.3)}
+#gate #gate-yes{background:#dd1b3c}#gate button:hover{filter:brightness(1.16)}#gate button:focus-visible{outline:3px solid #f5c45e;outline-offset:3px}
+#gate #gate-back{background:none;box-shadow:none;color:#f5c45e;text-decoration:underline;text-underline-offset:3px;font-weight:600}
+#gate [hidden]{display:none}
+
+.hh-strip{position:relative;z-index:60;display:flex;align-items:center;gap:8px 22px;min-height:52px;padding:7px max(18px,3vw);background:#0e0a12;color:#978cab;font:500 15px/1.35 Fredoka,sans-serif;letter-spacing:.01em}
+.hh-strip a{color:#d9d0e8;text-decoration:none;white-space:nowrap}.hh-strip a:hover{color:#fff}.hh-strip a:focus-visible{outline:3px solid #f5c45e;outline-offset:3px;border-radius:6px}
+.hh-strip .hh-home{display:flex;align-items:center;gap:9px;font-weight:700;font-size:17px;color:#fff}.hh-strip .hh-home img{width:26px;height:26px;display:block}
+.hh-strip span{flex:1;text-align:right;text-wrap:balance}
+.hh-strip .hh-get{padding:8px 16px 9px;border-radius:9px;font-weight:700;color:#fff;background:#dd1b3c;box-shadow:inset 2px 2px 0 rgba(255,255,255,.2),inset -2px -3px 0 rgba(0,0,0,.3)}.hh-strip .hh-get:hover{filter:brightness(1.16)}
+@media (max-width:860px){.hh-strip{flex-wrap:wrap}.hh-strip .hh-get{margin-left:auto}.hh-strip span{order:4;flex:1 0 100%;text-align:left;font-size:14px;padding-bottom:4px}}
+@media (max-width:420px){.hh-strip{gap:8px 14px}#gate button{width:100%}}

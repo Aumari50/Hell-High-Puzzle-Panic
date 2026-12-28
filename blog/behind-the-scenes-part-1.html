@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Behind the Scenes · Part 1 · Hell High</title>
+<meta name="description" content="Hell High: Puzzle Panic — Behind the Scenes, Part 1. The studio: model sheets, turnarounds, the script, wireframes, the painted Earth, the code and the bloopers.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='9' width='26' height='20' rx='3' fill='%23141414'/%3E%3Cpath d='M3 9 L28 3 L29 8 L4 14Z' fill='%23f4f4f4'/%3E%3Cpath d='M8 7.8l4-1 2 4.5-4 1zM16 5.9l4-1 2 4.5-4 1z' fill='%23141414'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0e0a12">
+<meta name="rating" content="mature">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Behind the scenes 1: the look · Hell High">
+<meta property="og:description" content="Model sheets, the script room, a painted planet, and the bloopers.">
+<meta property="og:image" content="https://aumari50.github.io/Hell-High-Puzzle-Panic/blog/art/bts-part-1/banner.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="post.css">
+<script src="../first.js"></script>
+<style>
+/* =====================================================================
+   HELL HIGH: PUZZLE PANIC — BEHIND THE SCENES, PART 1
+   Every image here comes out of the game: its art, its sprite sheets,
+   its real menus outlined, its painted Earth, its code.
+   ===================================================================== */
+:root{
+  --desk:#17141f; --desk2:#211c2c; --ink:#f1eefb; --mute:#b9b3cf; --dim:#8a84a3;
+  --paper:#f4efe3; --paper2:#ebe3d1; --pen:#d4001c; --blue:#1f5fbf; --bp:#0b2350; --bpl:#8fe3ff;
+  --k:#d8202f; --e:#ff7ac0; --m:#3fbf5a; --o:#ffb023; --f:#5aa8ff; --gold:#ffd84a;
+  --A:"art/bts-part-1/";
+  --nav-h:56px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 14px);-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:500 17px/1.65 "Exo 2",system-ui,sans-serif;overflow-x:hidden;
+  background:radial-gradient(80% 50% at 20% 0%,rgba(122,53,232,.16),transparent 70%),radial-gradient(60% 40% at 90% 40%,rgba(37,90,254,.12),transparent 70%),var(--desk)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+  background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.012) 0 2px,transparent 2px 9px),repeating-linear-gradient(0deg,rgba(0,0,0,.05) 0 1px,transparent 1px 4px)}
+img{max-width:100%;display:block}
+a{color:var(--bpl)}a:hover{color:#fff}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;z-index:200;background:var(--gold);color:#120726;padding:8px 14px;border-radius:10px;font-weight:800;text-decoration:none}.skip:focus{top:12px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.sec{position:relative;padding:110px 0 30px}
+.kicker{font:400 24px/1 VT323,monospace;letter-spacing:.14em;color:var(--bpl);margin:0 0 10px;text-transform:uppercase}
+.kicker b{font-weight:400;color:var(--gold)}
+h2.big{margin:0 0 18px;font:700 clamp(40px,6vw,80px)/1.02 Fredoka,sans-serif;letter-spacing:.01em;color:#fff;text-shadow:0 5px 0 rgba(0,0,0,.35)}
+h2.big em{font-style:normal;font-family:"Permanent Marker",cursive;color:var(--pen);font-size:.62em;display:inline-block;transform:rotate(-4deg) translateY(-.2em);margin-left:.2em;text-shadow:none}
+.lede{font-size:clamp(18px,1.6vw,21px);color:#e2def2;max-width:68ch;margin:0 0 30px}
+p{max-width:70ch}
+.hand{font:700 28px/1.05 Caveat,cursive;color:var(--pen)}
+.btn{display:inline-flex;align-items:center;gap:.5em;padding:.6em 1.4em .66em;border-radius:999px;border:0;cursor:pointer;text-decoration:none;font:700 17px/1 Fredoka,sans-serif;letter-spacing:.04em;color:#fff;
+  -webkit-text-stroke:4px #0f2a8a;paint-order:stroke;background:linear-gradient(180deg,#7aa6ff,#2f5ef0 55%,#1c3cc0);box-shadow:0 5px 0 #10237a,0 10px 22px rgba(0,0,30,.5),inset 0 2px 0 rgba(255,255,255,.5);transition:transform .12s}
+.btn:hover{transform:translateY(-2px);color:#fff}.btn:active{transform:translateY(3px)}
+.btn.red{background:linear-gradient(180deg,#ff8a8a,#e8101e 55%,#a3000f);-webkit-text-stroke-color:#5a0008;box-shadow:0 5px 0 #5a0008,0 10px 22px rgba(0,0,30,.5),inset 0 2px 0 rgba(255,255,255,.45)}
+.btn.sm{font-size:14px;padding:.5em 1em .55em;-webkit-text-stroke-width:3.5px}
+.btn[aria-pressed="true"]{background:linear-gradient(180deg,#fff2a8,#fcd23a 50%,#e2a40c);-webkit-text-stroke-color:#8a4b00;box-shadow:0 5px 0 #7a4200,inset 0 2px 0 rgba(255,255,255,.6)}
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+.js .rv.d1{transition-delay:.08s}.js .rv.d2{transition-delay:.16s}.js .rv.d3{transition-delay:.24s}
+/* paper things */
+.paper{position:relative;background:var(--paper);color:#1d1d1d;box-shadow:0 22px 40px rgba(0,0,0,.5)}
+.tape{position:absolute;width:120px;height:30px;background:rgba(255,246,200,.62);box-shadow:0 1px 3px rgba(0,0,0,.25);z-index:3}
+.shot{position:relative;margin:0;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 0 0 3px rgba(255,255,255,.85),0 0 0 7px rgba(10,8,24,.9),0 18px 40px rgba(0,0,0,.55)}
+.shot img{width:100%;height:auto;cursor:zoom-in}
+.shot figcaption{padding:12px 16px 14px;background:#120f1a;font-size:15px;color:#ddd}
+.shot figcaption b{display:block;font:400 19px/1 VT323,monospace;letter-spacing:.08em;color:var(--gold);margin-bottom:3px}
+
+/* =====================================================================
+   HERO — final | behind the scenes, with a seam you can drag
+   ===================================================================== */
+.hero{position:relative;width:100%;height:min(56.25vw,100svh);min-height:420px;overflow:hidden;background:#000;user-select:none;touch-action:pan-y}
+.hero .lyr{position:absolute;inset:0}
+.hero .lyr img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;max-width:none}
+.hero .paperedge{filter:drop-shadow(-7px 0 7px rgba(0,0,0,.6))}
+.hero .paperedge div{position:absolute;inset:0;background:var(--paper)}
+.hero .tag{position:absolute;top:18px;z-index:6;padding:7px 16px 5px;border-radius:9px;font:400 clamp(18px,2vw,28px)/1 VT323,monospace;letter-spacing:.14em;border:3px solid #fff;pointer-events:none}
+.hero .tag.f{left:18px;background:var(--k);color:#fff}
+.hero .tag.w{right:18px;background:var(--bp);color:var(--bpl);border-color:var(--bpl)}
+.slate{position:absolute;z-index:7;left:50%;bottom:3%;width:min(540px,62vw);transform:translateX(-50%) rotate(-3deg);filter:drop-shadow(0 18px 22px rgba(0,0,0,.6));pointer-events:none}
+.slate .top{height:clamp(30px,3vw,56px);border-radius:8px 8px 0 0;background:repeating-linear-gradient(135deg,#111 0 34px,#f4f4f4 34px 68px);border:3px solid #111;transform-origin:0 100%;transform:rotate(-7deg);animation:clap 3.6s ease-in-out 1.8s 1 both}
+@keyframes clap{0%{transform:rotate(-24deg)}55%{transform:rotate(-24deg)}62%{transform:rotate(0)}70%{transform:rotate(-3deg)}100%{transform:rotate(-7deg)}}
+.slate .body{background:#141414;border:3px solid #111;border-radius:0 0 10px 10px;padding:clamp(8px,1vw,14px) clamp(12px,1.4vw,20px);color:#f4f4f4}
+.slate .t1{font:700 clamp(16px,2vw,32px)/1 Fredoka}
+.slate .t2{font:900 italic clamp(12px,1.4vw,23px)/1.2 "Exo 2";color:var(--gold);letter-spacing:.08em;margin-top:3px}
+.slate .row{display:grid;grid-template-columns:repeat(4,1fr);margin-top:10px;border-top:2px solid #f4f4f4}
+.slate .row div{padding:5px 8px 1px;border-right:2px solid #f4f4f4;font:400 clamp(11px,1vw,16px)/1.1 VT323;letter-spacing:.1em;color:#aaa}
+.slate .row div:last-child{border-right:0}
+.slate .row b{display:block;font:700 clamp(16px,1.8vw,28px)/1.05 Caveat;color:#fff;letter-spacing:0}
+.hero input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;z-index:8;-webkit-appearance:none;appearance:none}
+.hero input::-webkit-slider-thumb{-webkit-appearance:none;width:80px;height:3000px}
+.grip{position:absolute;z-index:6;top:50%;left:var(--p,50%);width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;background:var(--paper);border:4px solid #1d1d1d;box-shadow:0 8px 20px rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;font:400 30px/1 "Permanent Marker";color:#1d1d1d;pointer-events:none}
+.hint{position:absolute;z-index:6;top:calc(50% + 42px);left:var(--p,50%);transform:translateX(-50%);font:700 26px/1 Caveat;color:#fff;text-shadow:0 2px 6px #000;white-space:nowrap;pointer-events:none;transition:opacity .4s}
+.hero.touched .hint{opacity:0}
+@media (max-width:700px){.hero{height:auto;aspect-ratio:4/5}.slate{bottom:2%}.grip{width:48px;height:48px;margin:-24px 0 0 -24px;font-size:22px}}
+
+/* nav */
+.nav{position:fixed;left:0;right:0;top:0;z-index:50;height:var(--nav-h);display:flex;align-items:center;gap:14px;padding:0 16px;background:rgba(20,20,20,.94);border-bottom:3px solid var(--paper);
+  transform:translateY(-110%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.nav.show{transform:none}
+.nav .home{flex:none;display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font:700 18px/1 Fredoka}
+.nav .home i{display:block;width:34px;height:26px;border-radius:4px;background:repeating-linear-gradient(135deg,#111 0 7px,#f4f4f4 7px 14px);border:2px solid #f4f4f4}
+.nav ul{list-style:none;display:flex;gap:4px;margin:0;padding:0;overflow-x:auto;scrollbar-width:none;flex:1}
+.nav ul::-webkit-scrollbar{display:none}
+.nav a.lk{display:block;padding:7px 12px 6px;border-radius:6px;text-decoration:none;color:#ddd;font:400 19px/1 VT323;letter-spacing:.1em;white-space:nowrap}
+.nav a.lk:hover{background:rgba(255,255,255,.1);color:#fff}
+.nav a.lk.on{background:var(--paper);color:#1d1d1d}
+@media (max-width:700px){.nav .home span{display:none}}
+
+/* =====================================================================
+   STUDIO intro
+   ===================================================================== */
+.intro{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;align-items:start}
+.memo{padding:34px 34px 28px;transform:rotate(-.6deg)}
+.memo .hd{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #1d1d1d;padding-bottom:8px;margin-bottom:14px;font:400 15px/1.3 "Special Elite"}
+.memo .hd b{font:700 26px/1 Fredoka}
+.memo p{font:400 16.5px/1.6 "Special Elite",monospace;margin:0 0 12px}
+.memo .sig{font:700 30px/1 Caveat;color:var(--pen)}
+.memo .tape{left:40%;top:-14px;transform:rotate(-3deg)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.stat{padding:18px 16px 14px;border-radius:16px;background:var(--bp);box-shadow:inset 0 0 0 2px rgba(143,227,255,.35);position:relative;overflow:hidden}
+.stat::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(143,227,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(143,227,255,.08) 1px,transparent 1px);background-size:14px 14px}
+.stat b{position:relative;display:block;font:700 44px/1 Fredoka;color:#fff}
+.stat small{position:relative;display:block;margin-top:6px;font:400 18px/1.1 VT323;letter-spacing:.08em;color:var(--bpl)}
+.crew{position:relative;margin:56px 0 0;height:230px;border-bottom:4px solid #3a3150;overflow:hidden}
+.crew h3{position:absolute;left:0;top:0;margin:0;font:400 22px/1 VT323;letter-spacing:.14em;color:var(--dim)}
+.walker{position:absolute;bottom:0;width:96px;height:180px;background-repeat:no-repeat;background-size:576px 720px;image-rendering:pixelated;animation:walkx linear infinite}
+.walker span{position:absolute;left:50%;top:-24px;transform:translateX(-50%);font:400 17px/1 VT323;letter-spacing:.1em;color:#fff;background:rgba(0,0,0,.55);padding:2px 6px;border-radius:4px;white-space:nowrap}
+@keyframes walkx{from{left:-120px}to{left:100%}}
+@media (max-width:900px){.intro{grid-template-columns:1fr}}
+
+/* =====================================================================
+   CHARACTERS
+   ===================================================================== */
+.sheets{display:grid;gap:30px}
+.turntable{margin-top:46px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:34px;align-items:center;padding:30px;border-radius:26px;background:radial-gradient(70% 70% at 30% 60%,#2a2440,#17141f 75%);box-shadow:inset 0 0 0 2px rgba(255,255,255,.08)}
+.tt-stage{position:relative;height:420px;display:flex;align-items:flex-end;justify-content:center}
+.tt-stage::after{content:"";position:absolute;left:50%;bottom:6px;width:280px;height:44px;margin-left:-140px;border-radius:50%;background:radial-gradient(closest-side,rgba(143,227,255,.35),rgba(143,227,255,.06) 70%,transparent);box-shadow:0 0 0 2px rgba(143,227,255,.35)}
+.tt-stage .disc{position:absolute;left:50%;bottom:0;width:300px;height:56px;margin-left:-150px;border-radius:50%;border:2px dashed rgba(143,227,255,.4);animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tt-spr{position:relative;z-index:2;width:192px;height:360px;margin-bottom:22px;background-repeat:no-repeat;background-size:1152px 1440px;image-rendering:pixelated;filter:drop-shadow(0 10px 10px rgba(0,0,0,.5))}
+.tt-dir{position:absolute;left:0;right:0;top:0;text-align:center;font:400 26px/1 VT323;letter-spacing:.2em;color:var(--bpl)}
+.tt-side h3{margin:0 0 4px;font:700 36px/1 Fredoka}
+.tt-side .tag2{font:700 26px/1.1 Caveat;color:var(--e);margin-bottom:14px}
+.picks{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.ttctl{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips div{font:400 13px/1.2 "JetBrains Mono";color:#ccc;text-align:center;width:68px}
+.chips i{display:block;height:34px;border-radius:7px;border:2px solid #fff;margin-bottom:3px}
+@media (max-width:900px){.turntable{grid-template-columns:1fr}.tt-stage{height:380px}}
+
+/* =====================================================================
+   SCRIPT ROOM
+   ===================================================================== */
+.script-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:40px;align-items:start}
+.page{padding:56px 64px 60px 88px;transform:rotate(.5deg);font:400 16px/1.5 "Courier Prime",monospace;min-height:760px}
+.page::before{content:"";position:absolute;left:34px;top:0;bottom:0;width:2px;background:rgba(212,0,28,.35)}
+.page .hole{position:absolute;left:12px;width:18px;height:18px;border-radius:50%;background:var(--desk);box-shadow:inset 0 2px 3px rgba(0,0,0,.5)}
+.page .pg{position:absolute;right:40px;top:24px;font-size:15px}
+.page .slug{font-weight:700;text-transform:uppercase;margin:0 0 16px}
+.page .act{margin:0 0 14px}
+.page .ch{margin:16px 0 0 34%;text-transform:uppercase}
+.page .par{margin:0 0 0 27%;font-style:normal}
+.page .dl{margin:0 18% 0 18%}
+.page .pen{position:absolute;font:700 27px/1 Caveat;color:var(--pen);white-space:nowrap}
+.page .pen.b{color:var(--blue)}
+.page .circ{position:absolute;border:3px solid var(--pen);border-radius:50%;opacity:.8}
+.page .ring{position:absolute;width:150px;height:150px;border-radius:50%;border:12px solid rgba(120,70,30,.14);right:30px;bottom:40px;box-shadow:inset 0 0 0 4px rgba(120,70,30,.08)}
+.page .clip{position:absolute;top:-18px;left:120px;width:34px;height:90px;border:5px solid #9aa0aa;border-radius:16px;border-bottom-color:transparent}
+.scount{padding:24px 24px 18px;border-radius:20px;background:#0f0d16;box-shadow:inset 0 0 0 2px rgba(255,255,255,.08)}
+.scount h3{margin:0 0 4px;font:700 24px/1.1 Fredoka}
+.scount p{margin:0 0 16px;color:var(--mute);font-size:15px}
+.sbar{display:grid;grid-template-columns:110px 1fr 46px;gap:10px;align-items:center;margin:8px 0;font:400 18px/1 VT323;letter-spacing:.06em}
+.sbar i{display:block;height:20px;border-radius:5px;background:var(--c);width:calc(var(--v)/234*100%);transform-origin:left;transition:transform 1s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 0 2px rgba(255,255,255,.7)}
+.js .scount:not(.in) .sbar i{transform:scaleX(0)}
+.sbar span:last-child{text-align:right;color:#fff}
+.legend2{margin-top:22px;padding:16px 18px;border-radius:14px;background:var(--paper);color:#222;font:400 15px/1.5 "Courier Prime";transform:rotate(-1deg)}
+.legend2 b{font:700 22px/1 Caveat;color:var(--pen)}
+@media (max-width:900px){.script-grid{grid-template-columns:1fr}.page{padding:48px 26px 50px 54px}.page .ch{margin-left:26%}.page .par{margin-left:18%}.page .dl{margin:0 4% 0 10%}.page .pen{display:none}}
+
+/* =====================================================================
+   DESIGN — wireframe vs final
+   ===================================================================== */
+.cmp{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;--p:50%;user-select:none;box-shadow:0 0 0 4px #fff,0 0 0 8px #0b0b1a,0 26px 50px rgba(0,0,0,.6);
+  background:var(--bp);background-image:linear-gradient(rgba(143,227,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(143,227,255,.09) 1px,transparent 1px),linear-gradient(rgba(143,227,255,.2) 1px,transparent 1px),linear-gradient(90deg,rgba(143,227,255,.2) 1px,transparent 1px);background-size:1.25% 2.222%,1.25% 2.222%,6.25% 11.11%,6.25% 11.11%}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cmp .fin{clip-path:inset(0 0 0 var(--p))}
+.cmp .wire{filter:drop-shadow(0 0 3px rgba(143,227,255,.7))}
+.cmp .line{position:absolute;top:0;bottom:0;left:var(--p);width:4px;margin-left:-2px;background:#fff;box-shadow:0 0 12px rgba(0,0,0,.6);pointer-events:none}
+.cmp .t{position:absolute;top:14px;z-index:3;font:400 22px/1 VT323;letter-spacing:.12em;padding:5px 12px 4px;border-radius:8px;border:2px solid #fff;pointer-events:none}
+.cmp .t.a{left:14px;background:var(--bp);color:var(--bpl);border-color:var(--bpl)}.cmp .t.b{right:14px;background:var(--k);color:#fff}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;z-index:4;-webkit-appearance:none;appearance:none}
+.cmp input::-webkit-slider-thumb{-webkit-appearance:none;width:70px;height:2000px}
+.dtabs{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 10px}
+.dnote{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+.dnote div{padding:18px 18px 16px;border-radius:16px;background:#0f0d16;box-shadow:inset 0 0 0 2px rgba(143,227,255,.18);font-size:15.5px;color:#d9d4ec}
+.dnote b{display:block;font:700 19px/1.2 Fredoka;color:#fff;margin-bottom:4px}
+@media (max-width:800px){.dnote{grid-template-columns:1fr}}
+
+/* =====================================================================
+   THE EARTH
+   ===================================================================== */
+.earth{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;box-shadow:0 0 0 4px #fff,0 0 0 8px #0b0b1a,0 26px 50px rgba(0,0,0,.6)}
+.earth img{width:100%;height:100%;object-fit:cover}
+.earth svg{position:absolute;inset:0;width:100%;height:100%;transition:opacity .4s}
+.earth.plain svg,.earth.plain .lbl{opacity:0}
+.earth .lbl{position:absolute;font:700 clamp(15px,1.7vw,27px)/1.02 Caveat;color:#fff;text-shadow:0 2px 4px rgba(0,0,0,.8);transition:opacity .4s;pointer-events:none}
+.earth .lbl.y{color:var(--gold)}.earth .lbl.r{color:#ff8a96}.earth .lbl.c{color:var(--bpl)}
+.stack{position:relative;height:520px;margin:50px auto 0;max-width:900px;perspective:1400px}
+.stack .s{position:absolute;left:50%;top:50%;width:min(640px,80vw);aspect-ratio:16/9;margin-left:calc(min(640px,80vw)/-2);border-radius:10px;overflow:hidden;
+  transform:translateY(-50%) rotateX(58deg) rotateZ(-34deg) translateZ(calc(var(--i)*var(--gap)));transition:transform .8s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 0 2px rgba(255,255,255,.55),0 30px 40px rgba(0,0,0,.35)}
+.stack{--gap:16px}
+.stack.open,.stack:hover{--gap:72px}
+.stack .s img{width:100%;height:100%;object-fit:cover}
+.stack .s span{position:absolute;left:10px;top:8px;font:400 18px/1 VT323;letter-spacing:.1em;color:#fff;background:rgba(0,0,0,.6);padding:3px 8px;border-radius:5px}
+.stack .space{background:linear-gradient(180deg,#02040e,#0a1650 60%,#173a8a)}
+.stack .stars{background:transparent;background-image:radial-gradient(1.5px 1.5px at 12% 20%,#fff,transparent),radial-gradient(1px 1px at 30% 8%,#fff,transparent),radial-gradient(1.5px 1.5px at 55% 25%,#fff,transparent),radial-gradient(1px 1px at 72% 12%,#fff,transparent),radial-gradient(1.5px 1.5px at 88% 30%,#fff,transparent),radial-gradient(1px 1px at 44% 35%,#fff,transparent),radial-gradient(1px 1px at 8% 38%,#fff,transparent)}
+.stack .grid{background:rgba(11,35,80,.25);background-image:linear-gradient(rgba(143,227,255,.3) 1px,transparent 1px),linear-gradient(90deg,rgba(143,227,255,.3) 1px,transparent 1px);background-size:6.25% 11.1%}
+.stack .wire img{filter:drop-shadow(0 0 3px #8fe3ff)}
+.stack-cap{text-align:center;font:700 26px/1.1 Caveat;color:var(--mute)}
+@media (max-width:700px){.stack{height:380px}}
+
+/* =====================================================================
+   CODE
+   ===================================================================== */
+.code-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.ed{border-radius:12px;overflow:hidden;background:#0f111a;box-shadow:0 20px 40px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.12);font:400 14.5px/1.6 "JetBrains Mono",monospace;color:#cfd6e6}
+.ed .bar{height:34px;background:#1b1e2c;display:flex;align-items:center;gap:7px;padding:0 14px;font-size:12.5px;color:#8a93ad;white-space:nowrap;overflow:hidden}
+.ed .bar i{flex:none;width:11px;height:11px;border-radius:50%;background:#ff5f57}.ed .bar i+i{background:#febc2e}.ed .bar i+i+i{background:#28c840}
+.ed .bar span{margin-left:8px;overflow:hidden;text-overflow:ellipsis}
+.ed pre{margin:0;padding:14px 16px 18px;overflow-x:auto}
+.ed .ln{color:#4a5270;display:inline-block;width:36px;user-select:none}
+.ed .why{padding:10px 16px 14px;border-top:1px solid #23273a;font:700 22px/1.15 Caveat;color:var(--gold)}
+.k{color:#c792ea}.n{color:#f78c6c}.c{color:#6a7799;font-style:italic}.fn{color:#82aaff}.s{color:#c3e88d}.v{color:#ffcb6b}
+.loc{margin-top:30px;padding:24px;border-radius:20px;background:#0f0d16;box-shadow:inset 0 0 0 2px rgba(255,255,255,.08)}
+.loc h3{margin:0 0 12px;font:400 22px/1 VT323;letter-spacing:.12em;color:var(--bpl)}
+.lbar{display:grid;grid-template-columns:150px 1fr 140px;gap:12px;align-items:center;margin:10px 0;font:400 19px/1 VT323;letter-spacing:.06em}
+.lbar i{display:block;height:26px;border-radius:6px;background:linear-gradient(90deg,var(--c),color-mix(in srgb,var(--c) 60%,#fff));width:calc(var(--v)/4454*100%);transform-origin:left;transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.js .loc:not(.in) .lbar i{transform:scaleX(0)}
+.lbar span:last-child{color:#fff;text-align:right}
+@media (max-width:900px){.code-grid{grid-template-columns:1fr}.lbar{grid-template-columns:96px 1fr 110px}}
+
+/* =====================================================================
+   BLOOPERS
+   ===================================================================== */
+.reel{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+.take{position:relative;padding:62px 20px 20px;border-radius:14px;background:#111;box-shadow:0 0 0 3px #f4f4f4,0 18px 30px rgba(0,0,0,.45);overflow:hidden}
+.take::before{content:"";position:absolute;left:0;right:0;top:0;height:36px;background:repeating-linear-gradient(135deg,#111 0 22px,#f4f4f4 22px 44px);border-bottom:3px solid #f4f4f4}
+.take .no{position:absolute;right:14px;top:44px;font:400 18px/1 VT323;letter-spacing:.12em;color:#aaa}
+.take h3{margin:0 0 8px;font:700 21px/1.2 Fredoka;color:#fff}
+.take p{margin:0;font-size:15px;color:#cfcfcf;line-height:1.55}
+.take code{font:400 14px/1 "JetBrains Mono";color:var(--gold);background:rgba(255,255,255,.07);padding:1px 5px;border-radius:4px}
+.take .cut{position:absolute;right:-6px;bottom:12px;padding:2px 14px 0;border:4px solid var(--pen);border-radius:8px;font:400 30px/1 "Permanent Marker";color:var(--pen);transform:rotate(-12deg);opacity:.85;background:rgba(17,17,17,.6)}
+.take .src{display:block;margin-top:10px;font:400 16px/1 VT323;letter-spacing:.08em;color:var(--dim)}
+
+/* =====================================================================
+   THE WALL
+   ===================================================================== */
+.cork{position:relative;min-height:760px;border-radius:20px;padding:30px;overflow:hidden;
+  background:radial-gradient(circle at 20% 30%,rgba(255,255,255,.06),transparent 40%),repeating-radial-gradient(circle at 37% 61%,#a8794a 0 2px,#b5865a 2px 5px),#a97c4f;box-shadow:inset 0 0 0 14px #5b3b20,inset 0 0 0 18px #3b2614,0 26px 50px rgba(0,0,0,.6)}
+.cork svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.pol{position:absolute;z-index:1;width:min(300px,40%);background:#fff;padding:10px 10px 38px;box-shadow:0 14px 22px rgba(0,0,0,.45);transform:rotate(var(--r));transition:transform .2s}
+.pol:hover{transform:rotate(0) scale(1.04);z-index:4}
+.pol img{width:100%;aspect-ratio:16/9;object-fit:cover;cursor:zoom-in}
+.pol span{position:absolute;left:0;right:0;bottom:8px;text-align:center;font:700 23px/1 Caveat;color:#222}
+.pin{position:absolute;z-index:3;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff8a8a,#c4001a 60%,#6a0010);box-shadow:0 4px 5px rgba(0,0,0,.5)}
+.card3{position:absolute;z-index:1;width:min(230px,34%);padding:16px 16px 14px;background:#fffdf3;background-image:linear-gradient(transparent 26px,rgba(31,95,191,.25) 27px);background-size:100% 28px;box-shadow:0 12px 18px rgba(0,0,0,.4);font:700 23px/28px Caveat;color:#222;transform:rotate(var(--r))}
+.card3 b{color:var(--pen)}
+@media (max-width:800px){.cork{min-height:auto;display:grid;gap:18px;padding:30px 24px}.pol,.card3{position:relative;left:auto!important;top:auto!important;width:100%}.cork svg,.pin{display:none}}
+
+/* =====================================================================
+   PART 2 + footer
+   ===================================================================== */
+.next{position:relative;margin-top:30px;padding:60px 30px;border-radius:24px;text-align:center;overflow:hidden;background:#0a0812;box-shadow:inset 0 0 0 2px rgba(255,255,255,.1)}
+.next::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 2px,transparent 2px 5px)}
+.next h2{position:relative;margin:0 0 10px;font:700 clamp(36px,5vw,64px)/1 Fredoka}
+.next p{position:relative;margin:0 auto 16px;color:var(--mute)}
+.next .lineup{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:22px}
+.next .lineup span{padding:8px 16px 6px;border-radius:999px;border:2px dashed rgba(255,255,255,.4);font:400 20px/1 VT323;letter-spacing:.1em;color:#ddd}
+footer{margin-top:80px;padding:50px 0 40px;background:linear-gradient(180deg,transparent,#0b0910 40%);text-align:center}
+footer p{margin:0 auto 12px;max-width:72ch;color:var(--mute);font-size:14.5px}
+footer .links{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:0 0 22px}
+.lb{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:rgba(5,4,10,.95);padding:30px 70px}
+.lb[hidden]{display:none}
+.lb figure{margin:0;max-width:min(1700px,100%);display:flex;flex-direction:column;align-items:center}
+.lb img{max-width:100%;max-height:calc(100vh - 130px);border-radius:10px;box-shadow:0 0 0 3px #fff}
+.lb figcaption{margin-top:14px;color:#fff;font-size:15px;text-align:center}
+.lb button{position:absolute;border:3px solid #fff;background:#222;color:#fff;width:50px;height:50px;border-radius:50%;cursor:pointer;font:700 24px/1 Fredoka}
+.lb .x{top:16px;right:16px}.lb .pv{left:12px;top:50%;margin-top:-25px}.lb .nx{right:12px;top:50%;margin-top:-25px}
+@media (max-width:640px){.lb{padding:70px 10px}.lb .pv,.lb .nx{top:auto;bottom:14px}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+  .js .rv{opacity:1;transform:none}
+  .walker{animation:none!important;position:relative;display:inline-block;margin-right:12px}
+}
+</style>
+</head>
+<body>
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-t">
+  <div class="gate-in" tabindex="-1">
+    <img src="../launcher/art/puzzle-panic/logo.png" width="900" height="644" alt="HELL HIGH: PUZZLE PANIC!">
+    <div class="gate-q">
+      <h2 id="gate-t">This one's for adults.</h2>
+      <p>Strong language, sexual jokes, drug references, cartoon violence and politics, all of it on purpose.</p>
+      <div class="row"><button class="btn red" id="gate-yes">I'm 18 or older</button><button class="btn plain" id="gate-no">I'm not</button></div>
+    </div>
+    <div class="gate-bye" hidden>
+      <h2>Then this is where it ends.</h2>
+      <p>It'll still be here on your birthday.</p>
+      <button class="link" id="gate-back">I pressed the wrong one</button>
+    </div>
+  </div>
+</div>
+<div class="hh-strip"><a class="hh-home" href="../"><img src="../art/mark.png" width="26" height="26" alt="">Hell High</a><a href="./">All posts</a><span>Written in October 2026, while the game was still being built. Some of it looks different by now.</span><a class="hh-get" href="../#get">Get the game</a></div>
+<a class="skip" href="#studio">Skip to the article</a>
+
+<!-- ============================ HERO ============================ -->
+<header class="hero" id="top" style="--p:50%">
+  <div class="lyr"><img src="art/bts-part-1/hero-final.webp" alt="The finished Hell High: Puzzle Panic title screen, Kendra on the left"></div>
+  <div class="lyr paperedge"><div id="edgeLyr"></div></div>
+  <div class="lyr" id="wipLyr"><img src="art/bts-part-1/hero-wip.webp" alt="The same title screen behind the scenes: Esther and Kendra as line art on blueprint paper, the Earth's construction lines, a wireframe logo, notes and code"></div>
+  <span class="tag f">FINAL</span><span class="tag w">BEHIND THE SCENES</span>
+  <div class="grip" aria-hidden="true">⇔</div>
+  <div class="hint" aria-hidden="true">drag me ↔</div>
+  <div class="slate" aria-hidden="true"><div class="top"></div><div class="body"><div class="t1">HELL HIGH: PUZZLE PANIC</div><div class="t2">BEHIND THE SCENES · PART 1</div>
+    <div class="row"><div>SCENE<b>Title</b></div><div>TAKE<b>1</b></div><div>ROLL<b>v2.7.0</b></div><div>DIR.<b>Puzzler</b></div></div></div></div>
+  <input type="range" min="0" max="100" step="0.2" value="50" id="seam" aria-label="Drag between the finished screen and the behind-the-scenes version">
+</header>
+
+<nav class="nav" id="nav" aria-label="Sections">
+  <a class="home" href="#top"><i></i><span>BTS · PART 1</span></a>
+  <ul>
+    <li><a class="lk" href="#studio">THE STUDIO</a></li>
+    <li><a class="lk" href="#characters">CHARACTERS</a></li>
+    <li><a class="lk" href="#script">SCRIPT ROOM</a></li>
+    <li><a class="lk" href="#design">DESIGN</a></li>
+    <li><a class="lk" href="#earth">THE EARTH</a></li>
+    <li><a class="lk" href="#code">CODE</a></li>
+    <li><a class="lk" href="#bloopers">BLOOPERS</a></li>
+    <li><a class="lk" href="#wall">THE WALL</a></li>
+  </ul>
+</nav>
+
+<main>
+<!-- ============================ STUDIO ============================ -->
+<section class="sec" id="studio">
+  <div class="wrap">
+    <p class="kicker rv">BEHIND THE SCENES · <b>PART 1</b></p>
+    <h2 class="big rv">WELCOME TO THE STUDIO <em>mind the cables</em></h2>
+    <div class="intro">
+      <div class="paper memo rv">
+        <span class="tape"></span>
+        <div class="hd"><b>MEMO</b><span>TO: everyone who clicked<br>RE: how the sausage gets made</span></div>
+        <p>You've seen the finished game. This is the other half of the banner: the line art under the colour, the boxes under the menus, the math under the Earth, the script before the voices, and the bugs that made us put our heads on the desk.</p>
+        <p>Everything on this page came out of the game files. The sketches are traced from the real art, the wireframes are the real menus with every box outlined, the turnarounds are the in-game sprites, and the code is the code. Nothing here is a mock-up.</p>
+        <p>Part 1 is the look: characters, script, design, the Earth, the code. Part 2 is how the Earth, the menus and the words are made. Part 3 is the gameplay.</p>
+        <span class="sig">— the Hell High studio</span>
+      </div>
+      <div class="stats">
+        <div class="stat rv"><b data-count="8451">8,451</b><small>LINES OF TOOL CODE</small></div>
+        <div class="stat rv d1"><b data-count="1026">1,026</b><small>LINES OF CAMPAIGN DIALOGUE</small></div>
+        <div class="stat rv d2"><b data-count="120">120</b><small>RECORDED COMBO LINES</small></div>
+        <div class="stat rv d3"><b data-count="8">8</b><small>VERSIONS IN 3 DAYS</small></div>
+        <div class="stat rv"><b data-count="35">35</b><small>FILES IN THREE ENGINES</small></div>
+        <div class="stat rv d1"><b data-count="2600">2,600</b><small>PX · RADIUS OF THE EARTH</small></div>
+      </div>
+    </div>
+    <div class="crew rv" id="crew" aria-label="The cast walking across the studio floor"><h3>THE CAST, REPORTING FOR WORK</h3></div>
+  </div>
+</section>
+
+<!-- ============================ CHARACTERS ============================ -->
+<section class="sec" id="characters">
+  <div class="wrap">
+    <p class="kicker rv">DEPT. 01 · <b>CHARACTERS</b></p>
+    <h2 class="big rv">MODEL SHEETS <em>&amp; turnarounds</em></h2>
+    <p class="lede rv">A model sheet keeps a character on model. These four passes are generated from the actual standee art: the final, the line art pulled out of it, its flat colours (twelve of its own, nothing invented), and a value study. The head-unit guides run across all four.</p>
+    <div class="sheets">
+      <figure class="shot rv"><img class="z" src="art/bts-part-1/modelsheet-kendra.webp" alt="Kendra Lane model sheet: final, lines, flats, values, in-game turnaround, palette and notes" loading="lazy"><figcaption><b>KENDRA LANE · MODEL SHEET</b>“The one who shows up.” Arms crossed in every drawing, on purpose.</figcaption></figure>
+      <figure class="shot rv"><img class="z" src="art/bts-part-1/modelsheet-esther.webp" alt="Esther Grace model sheet: final, lines, flats, values, in-game turnaround, palette and notes" loading="lazy"><figcaption><b>ESTHER GRACE · MODEL SHEET</b>“Pastor's daughter, allegedly.” Pink and white, nothing dark, ever.</figcaption></figure>
+    </div>
+
+    <div class="turntable rv" id="turntable">
+      <div class="tt-stage"><div class="disc"></div><div class="tt-dir" id="ttDir">FRONT</div><div class="tt-spr" id="ttSpr" role="img" aria-label="In-game sprite turnaround"></div></div>
+      <div class="tt-side">
+        <p class="kicker">THE TURNTABLE</p>
+        <h3 id="ttName">KENDRA LANE</h3>
+        <div class="tag2" id="ttTag">The one who shows up</div>
+        <div class="picks" id="ttPicks" role="group" aria-label="Character"></div>
+        <div class="ttctl">
+          <button class="btn sm" id="ttL" aria-label="Turn left">◀ TURN</button>
+          <button class="btn sm" id="ttR" aria-label="Turn right">TURN ▶</button>
+          <button class="btn sm" id="ttSpin" aria-pressed="true">SPIN</button>
+          <button class="btn sm" id="ttWalk" aria-pressed="true">WALK</button>
+        </div>
+        <div class="chips" id="ttChips"></div>
+        <p style="margin:18px 0 0;font-size:15px;color:var(--mute)">These are the real in-game sprites from <b>Hell High: Full House</b>: 32 × 60 pixels, four directions, six walk frames each, drawn by code (<code style="color:var(--gold)">sheet(id)</code>) with a real back-of-head for the up-facing frames. Shown at 6×, no smoothing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ SCRIPT ROOM ============================ -->
+<section class="sec" id="script">
+  <div class="wrap">
+    <p class="kicker rv">DEPT. 02 · <b>THE SCRIPT ROOM</b></p>
+    <h2 class="big rv">THE SCRIPT <em>(red pen included)</em></h2>
+    <p class="lede rv">Every scene starts as lines in a file: who's talking, a stage direction if they need one, and what they say. Here's a real page of Kendra's campaign, set as a screenplay, exactly as written. The red pen is ours.</p>
+    <div class="script-grid">
+      <div class="paper page rv">
+        <span class="hole" style="top:90px"></span><span class="hole" style="top:380px"></span><span class="hole" style="top:670px"></span>
+        <span class="clip"></span>
+        <span class="pg">14.</span>
+        <p class="slug">EXT. SALVATION DISTRICT — STREET — DAY</p>
+        <p class="act">The grid is down. MARCUS, a delivery driver, stabs at a dead phone. KENDRA stops beside him.</p>
+        <p class="ch">MARCUS</p><p class="dl">Come on, come on—</p>
+        <p class="ch">KENDRA</p><p class="dl">GPS down?</p>
+        <p class="ch">KENDRA</p><p class="dl">That's insane. You don't get a base wage?</p>
+        <p class="ch">MARCUS</p><p class="dl">Welcome to the gig economy, bitch! I get paid in expired coupons and the distant dream of not ending it in traffic.</p>
+        <p class="ch">KENDRA</p><p class="dl">Did I fucking ask you.</p>
+        <p class="ch">KENDRA</p><p class="dl">I don't know all the rules yet. But yeah. Let's try it.</p>
+        <p class="ch">MARCUS</p><p class="dl">If you win, do I get my GPS back?</p>
+        <p class="ch">KENDRA</p><p class="dl">I don't know. But I'm not gonna NOT try.</p>
+        <p class="ch">MARCUS</p><p class="dl">Good enough for me. I haven't had a win since my ex left me for a guy with health insurance.</p>
+        <p class="ch">KENDRA</p><p class="par">(long pause)</p><p class="dl">...what the fuck.</p>
+        <span class="pen" style="right:34px;top:330px;transform:rotate(6deg)">← her whole<br>personality</span>
+        <span class="circ" style="right:150px;top:316px;width:250px;height:46px"></span>
+        <span class="pen b" style="right:20px;bottom:150px;transform:rotate(-5deg)">keep the pause.<br>the pause is<br>the joke.</span>
+        <span class="pen" style="left:96px;top:226px;transform:rotate(-4deg);font-size:23px">✂ cut 2 lines (on file)</span>
+        <span class="ring"></span>
+      </div>
+      <div>
+        <div class="scount rv" id="scount">
+          <h3>LINES ON FILE</h3>
+          <p>Dialogue entries per campaign, counted out of the game files.</p>
+          <div id="sbars"></div>
+        </div>
+        <div class="legend2 rv"><b>How a line is stored:</b><br><code>{c:"kendra",p:"(long pause)",<br>&nbsp;t:"...what the fuck."}</code><br>c = who · p = stage direction · t = the line. That's the whole format. The voice, the portrait and the timing all hang off it.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ DESIGN ============================ -->
+<section class="sec" id="design">
+  <div class="wrap">
+    <p class="kicker rv">DEPT. 03 · <b>DESIGN</b></p>
+    <h2 class="big rv">WIREFRAME → FINAL <em>pixel for pixel</em></h2>
+    <p class="lede rv">These wireframes aren't drawn. They're the real menus with every box outlined and every painted thing switched off, so they line up with the finished screen to the pixel. Drag to see what the paint is sitting on.</p>
+    <div class="cmp rv" id="dcmp">
+      <img class="wire" id="dWire" src="art/bts-part-1/src/title_wire.webp" alt="Wireframe of the screen">
+      <img class="fin" id="dFin" src="art/bts-part-1/hero-final.webp" alt="The finished screen">
+      <div class="line"></div><span class="t a">WIREFRAME</span><span class="t b">FINAL</span>
+      <input type="range" min="0" max="100" step="0.2" value="45" id="dRange" aria-label="Drag between wireframe and final">
+    </div>
+    <div class="dtabs" role="group" aria-label="Screen">
+      <button class="btn sm" data-d="0" aria-pressed="true">TITLE</button>
+      <button class="btn sm" data-d="1" aria-pressed="false">MAIN MENU</button>
+      <button class="btn sm" data-d="2" aria-pressed="false">STORY SELECT</button>
+      <button class="btn sm" data-d="3" aria-pressed="false">1P SETUP</button>
+    </div>
+    <p class="hand rv" id="dCap" style="color:var(--gold)"></p>
+    <div class="dnote">
+      <div class="rv"><b>The shell is measured</b>Every mode screen sits in a 1384 × 758 window at radius 82 in a recessed rim, the mode name embossed into the panel.</div>
+      <div class="rv d1"><b>The map is a menu</b>Meridian Valley is one painted map with the menu items standing on landmarks. The wireframe shows how little is actually there: eight labels and two ellipses.</div>
+      <div class="rv d2"><b>Nothing is an image file</b>The shells, the planet, the map and the letters are painted by the game's own code at load. The outlines are the only layout there is.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ THE EARTH ============================ -->
+<section class="sec" id="earth">
+  <div class="wrap">
+    <p class="kicker rv">DEPT. 04 · <b>BACKGROUNDS</b></p>
+    <h2 class="big rv">THE EARTH IS A PAINTING <em>(made of math)</em></h2>
+    <p class="lede rv">The planet behind the title isn't a photo or an image file. <code>paintOrbit()</code> paints it pixel by pixel when the game loads: a curved limb, a cloud field in perspective, a glow on the horizon, 260 stars and a sun. Here it is bare, with the construction drawn on.</p>
+    <div class="earth rv" id="earthBox">
+      <img src="art/bts-part-1/src/orbit.webp" alt="The painted Earth from orbit, alone" loading="lazy">
+      <svg id="earthSvg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+      <div id="earthLbl"></div>
+    </div>
+    <div class="dtabs"><button class="btn sm" id="earthT" aria-pressed="true">NOTES ON</button></div>
+    <div class="stack rv" id="stack" aria-label="The title screen as exploded layers">
+      <div class="s space" style="--i:0"><span>01 SPACE · gradient</span></div>
+      <div class="s stars" style="--i:1"><span>02 STARS · 260</span></div>
+      <div class="s" style="--i:2"><img src="art/bts-part-1/src/orbit.webp" alt="" loading="lazy"><span>03 EARTH · paintOrbit()</span></div>
+      <div class="s grid" style="--i:3"><span>04 LAYOUT GRID</span></div>
+      <div class="s wire" style="--i:4"><img src="art/bts-part-1/src/title_wire.webp" alt="" loading="lazy"><span>05 LOGO + UI</span></div>
+      <div class="s" style="--i:5"><img src="art/bts-part-1/hero-final.webp" alt="" loading="lazy"><span>06 FINAL</span></div>
+    </div>
+    <p class="stack-cap rv">hover (or tap) to pull the layers apart ↑</p>
+  </div>
+</section>
+
+<!-- ============================ CODE ============================ -->
+<section class="sec" id="code">
+  <div class="wrap">
+    <p class="kicker rv">DEPT. 05 · <b>ENGINEERING</b></p>
+    <h2 class="big rv">THE CODE <em>is the art</em></h2>
+    <p class="lede rv">A lot of what you see is drawn by code rather than loaded from a file. Four real excerpts, straight out of the repo, with what they do.</p>
+    <div class="code-grid">
+      <div class="ed rv"><div class="bar"><i></i><i></i><i></i><span>tools/frontend/20-title.js</span></div><pre><span class="ln">21</span><span class="k">const</span> <span class="v">STAND</span>={
+<span class="ln">22</span>  <span class="c">/* figure bounding boxes inside the 1024x1024 standee PNGs, measured */</span>
+<span class="ln">23</span>  kendra:{box:[<span class="n">323</span>,<span class="n">33</span>,<span class="n">695</span>,<span class="n">993</span>], h:<span class="n">1310</span>, cx:<span class="n">161</span>, top:<span class="n">88</span>},
+<span class="ln">24</span>  esther:{box:[<span class="n">298</span>,<span class="n">43</span>,<span class="n">719</span>,<span class="n">1004</span>], h:<span class="n">1325</span>, cx:<span class="n">1062</span>, top:<span class="n">60</span>}
+<span class="ln">25</span>};</pre><div class="why">why the girls are ENORMOUS: every size on the title is a measured number.</div></div>
+      <div class="ed rv d1"><div class="bar"><i></i><i></i><i></i><span>tools/frontend/20-title.js — paintOrbit()</span></div><pre><span class="ln">44</span><span class="k">const</span> cx=w*<span class="n">.5</span>, R=<span class="n">2600</span>, H0=h*<span class="n">.43</span>;
+<span class="ln">45</span><span class="k">const</span> <span class="fn">hz</span>=x=>H0+(x-cx)*(x-cx)/(<span class="n">2</span>*R);
+<span class="ln">56</span><span class="k">const</span> z=<span class="n">230</span>/(dy+<span class="n">3</span>), X=(x-cx)*z/<span class="n">520</span>;
+<span class="ln">57</span><span class="k">const</span> cl=N.<span class="fn">fbm</span>(X*<span class="n">.9</span>+<span class="n">40</span>,Z*<span class="n">.42</span>+<span class="n">12</span>,<span class="n">6</span>);</pre><div class="why">the whole planet in four lines: a curve, a perspective, a cloud noise.</div></div>
+      <div class="ed rv"><div class="bar"><i></i><i></i><i></i><span>src/spinoffs/full-house.html — sheet()</span></div><pre><span class="ln">1031</span><span class="k">for</span>(<span class="k">let</span> di=<span class="n">0</span>; di&lt;<span class="n">4</span>; di++)
+<span class="ln">1032</span>  <span class="k">for</span>(<span class="k">let</span> f=<span class="n">0</span>; f&lt;NFRAME; f++)
+<span class="ln">1033</span>    <span class="fn">drawBody</span>(g, f*CW, di*CH, B, DIRS[di], f);
+<span class="ln">1034</span><span class="fn">OUTLINE</span>(c, <span class="s">"#150e18"</span>);</pre><div class="why">the turntable above: four directions × six frames, no image files.</div></div>
+      <div class="ed rv d1"><div class="bar"><i></i><i></i><i></i><span>tools/frontend/20-title.js — the logo</span></div><pre><span class="ln">88</span><span class="k">const</span> <span class="v">LOGO_BLOCKS</span>=[
+<span class="ln">89</span>  {b:<span class="s">"#0a9c93"</span>,hi:<span class="s">"#29d7d0"</span>,lo:<span class="s">"#077a72"</span>},
+<span class="ln">90</span>  {b:<span class="s">"#38700b"</span>,hi:<span class="s">"#79d014"</span>,lo:<span class="s">"#2a5608"</span>},
+<span class="ln">91</span>  {b:<span class="s">"#3315a1"</span>,hi:<span class="s">"#7d6bd7"</span>,lo:<span class="s">"#260f7a"</span>}, <span class="c">/* … */</span>
+<span class="ln">94</span>];</pre><div class="why">PUZZLE is the board's own five colours. teal goes twice.</div></div>
+    </div>
+    <div class="loc rv" id="loc">
+      <h3>THE THREE ENGINES BEHIND 2.x</h3>
+      <div class="lbar" style="--c:#d8202f;--v:4454"><span>SHOWDOWN</span><i></i><span>4,454 · 9 files</span></div>
+      <div class="lbar" style="--c:#7a35e8;--v:2700"><span>FRONT END</span><i></i><span>2,700 · 15 files</span></div>
+      <div class="lbar" style="--c:#3fbf5a;--v:1297"><span>WEEKEND</span><i></i><span>1,297 · 11 files</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ BLOOPERS ============================ -->
+<section class="sec" id="bloopers">
+  <div class="wrap">
+    <p class="kicker rv">DEPT. 06 · <b>THE CUTTING-ROOM FLOOR</b></p>
+    <h2 class="big rv">BLOOPER REEL <em>CUT!</em></h2>
+    <p class="lede rv">Real bugs, from the real changelogs. None of them threw an error. That's what made them fun.</p>
+    <div class="reel" id="reel"></div>
+  </div>
+</section>
+
+<!-- ============================ THE WALL ============================ -->
+<section class="sec" id="wall">
+  <div class="wrap">
+    <p class="kicker rv">DEPT. 07 · <b>THE WALL</b></p>
+    <h2 class="big rv">THE WALL <em>don't touch the string</em></h2>
+    <p class="lede rv">Every studio has a wall. Ours has the before, the after, and the string that connects them.</p>
+    <div class="cork rv" id="cork">
+      <svg id="string" aria-hidden="true"></svg>
+      <figure class="pol" style="left:4%;top:5%;--r:-5deg" data-pin><img class="z" src="art/showdown-2-0-0/shots/hub_old_title.webp" alt="The old title screen" loading="lazy"><span>the old title</span></figure>
+      <figure class="pol" style="left:37%;top:3%;--r:3deg" data-pin><img class="z" src="art/bts-part-1/hero-wip.webp" alt="The title behind the scenes" loading="lazy"><span>the blueprint</span></figure>
+      <figure class="pol" style="left:68%;top:8%;--r:-2deg" data-pin><img class="z" src="art/showdown-2-0-0/shots/hub_new_title.webp" alt="The new title screen" loading="lazy"><span>the new title ✓</span></figure>
+      <div class="card3" style="left:6%;top:47%;--r:-3deg" data-pin><b>RULE 1:</b> the girls are enormous.<br><b>RULE 2:</b> see rule 1.</div>
+      <figure class="pol" style="left:33%;top:46%;--r:-4deg" data-pin><img class="z" src="art/bts-part-1/ui-hub-final.webp" alt="The overmap main menu" loading="lazy"><span>the map IS the menu</span></figure>
+      <figure class="pol" style="left:64%;top:50%;--r:5deg" data-pin><img class="z" src="art/showdown-2-0-0/shots/camp_new_vs.webp" alt="A SHOWDOWN match" loading="lazy"><span>SHOWDOWN, finally</span></figure>
+      <div class="card3" style="left:8%;top:76%;--r:2deg" data-pin>ship date: <b>v2.7.0</b><br>coffee: <b>yes</b></div>
+    </div>
+    <div class="next rv">
+      <p class="kicker">NEXT TIME</p>
+      <h2>PART 2: THE EARTH, THE MENUS &amp; THE WORDS</h2>
+      <p>How the planet behind the menus is painted pixel by pixel, the shell it sits in, the new campaign screen, the options menu and every word on screen.</p>
+      <div class="lineup"><span>THE PLANET</span><span>THE SHELL</span><span>THE STORY SCREEN</span><span>OPTIONS</span><span>THE WORDS</span></div>
+      <p style="margin-top:22px"><a class="btn" href="behind-the-scenes-part-2.html">WATCH PART 2 ▶</a></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="links"><a class="btn red" href="../#get">GET THE GAME</a><a class="btn" href="showdown-2-0-0.html">THE SHOWDOWN UPDATE</a><a class="btn" href="art/bts-part-1/banner.jpg" download>⬇ THE BANNER</a><a class="btn" href="./">ALL POSTS</a><a class="btn" href="#top">BACK TO THE TOP</a></div>
+    <p>HELL HIGH is a Chaotic 8 production. 18+. Every image on this page comes out of the game: its art, its sprite sheets, its menus, its painted Earth and its code.</p>
+  </div>
+</footer>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Image viewer">
+  <button class="x" id="lbX" aria-label="Close">✕</button><button class="pv" id="lbP" aria-label="Previous">‹</button>
+  <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+  <button class="nx" id="lbN" aria-label="Next">›</button>
+</div>
+
+<script src="behind-the-scenes-part-1.js"></script>
+<script src="gate.js"></script>
+</body>
+</html>
