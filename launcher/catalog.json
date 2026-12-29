@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "updated": "2026-12-27T12:09:16.048Z",
+ "updated": "2026-12-29T14:08:11.806Z",
  "launcher": {
-  "version": "1.0.0",
-  "url": "https://github.com/Aumari50/Hell-High-Puzzle-Panic/releases/download/v1.1.0/HellHighLauncherSetup.exe",
-  "size": 6830080,
-  "sha256": "be7e92fc437eb6b36b48fc4381aef3a4b5b89b175a038aef1f1afccab100b82e"
+  "version": "1.1.0",
+  "url": "https://github.com/Aumari50/Hell-High-Puzzle-Panic/releases/download/v1.2.0/HellHighLauncherSetup.exe",
+  "size": 14638592,
+  "sha256": "70fbedfdec21187cb5ef180557e4bfb63eca35fdd4fab4d39bf1d18262de1aa3"
  },
  "games": [
   {
@@ -29,8 +29,8 @@
    "features": [
     [
      "book",
-     "Seven campaigns",
-     "Kendra, Esther, Madison, Owen and Felix. Then Kendra and Esther together, then all five."
+     "Eight campaigns",
+     "The first one teaches you the game. Then Kendra, Esther, Madison, Owen and Felix, then Kendra and Esther together, then all five."
     ],
     [
      "film",
@@ -91,6 +91,12 @@
      "To download it, and for online matches. Everything else works without."
     ]
    ],
+   "more": [
+    [
+     "boot",
+     "Campaign 0, the tutorial"
+    ]
+   ],
    "shots": [
     [
      "film-street",
@@ -146,15 +152,15 @@
     ]
    ],
    "release": {
-    "version": "1.1.0",
+    "version": "1.2.0",
     "manifest": {
-     "url": "https://github.com/Aumari50/Hell-High-Puzzle-Panic/releases/download/v1.1.0/puzzle-panic-1.1.0.json",
-     "sha256": "1e0e81c2dd4132544791f2e1ab41a72287233b3ca261675b231ecf6ba3ca588a"
+     "url": "https://github.com/Aumari50/Hell-High-Puzzle-Panic/releases/download/v1.2.0/puzzle-panic-1.2.0.json",
+     "sha256": "2a607b01e728a7434940d98753b0dbab50e6e93b24b5c82cbb359a8c13d97a2b"
     },
     "archive": {
-     "url": "https://github.com/Aumari50/Hell-High-Puzzle-Panic/releases/download/v1.1.0/HellHigh-PuzzlePanic-1.1.0.zip",
-     "size": 1729833806,
-     "installed": 1733165311
+     "url": "https://github.com/Aumari50/Hell-High-Puzzle-Panic/releases/download/v1.2.0/HellHigh-PuzzlePanic-1.2.0.zip",
+     "size": 928708565,
+     "installed": 932116711
     }
    }
   },
@@ -233,6 +239,637 @@
   }
  ],
  "news": [
+  {
+   "id": "tutorial",
+   "date": "2026-12-29",
+   "game": "puzzle-panic",
+   "kind": "Big update",
+   "version": "1.2.0",
+   "title": "TUTORIAL CAMPAIGN!",
+   "picture": "puzzle-panic/news/tutorial",
+   "card": "puzzle-panic/news/tutorial-card",
+   "tint": "#1f6bff",
+   "lead": "Puzzle Panic finally teaches you how to play it. Five stages, twenty-five lessons, one assistant nobody asked for. Plus 83 new combo lines, a new launch trailer, and a download that got a lot smaller.",
+   "body": [
+    "BOOT SEQUENCE is a campaign of its own: five stages, twenty-five short lessons on real boards, and PROMPT, an assistant who can see everything on your device. It starts by itself in a new game. If you already have a save, it's waiting above the five cards on the STORY screen.",
+    "Lenny, Veronica, the Puzzler, Brittany and Delia have a voice now. That's 83 new combo lines, and they are not shy.",
+    "There's a new launch trailer: five minutes, made out of real matches.",
+    "The download is 886 MB instead of 1.6 GB. COLOURBLIND SHAPES works in every fight. The clock tower opens the Time Zone straight away. And a few bugs are dead.",
+    "Update the launcher too: the new one has the whole story, with all the pictures, the shouts and the trailer in it."
+   ],
+   "hero": {
+    "size": [
+     1920,
+     1080
+    ],
+    "bg": "puzzle-panic/news/key-bg.jpg",
+    "layers": [
+     [
+      "logo",
+      "puzzle-panic/news/key-logo.webp",
+      640,
+      2,
+      640,
+      440,
+      5
+     ],
+     [
+      "esther",
+      "puzzle-panic/news/key-esther.webp",
+      118,
+      0,
+      500,
+      1080,
+      15
+     ],
+     [
+      "kendra",
+      "puzzle-panic/news/key-kendra.webp",
+      1318,
+      0,
+      500,
+      1080,
+      15
+     ],
+     [
+      "title",
+      "puzzle-panic/news/key-title.webp",
+      380,
+      392,
+      1160,
+      460,
+      9
+     ],
+     [
+      "prompt",
+      "puzzle-panic/news/key-prompt.webp",
+      750,
+      742,
+      420,
+      330,
+      21
+     ],
+     [
+      "blink",
+      "puzzle-panic/news/key-blink.webp",
+      750,
+      742,
+      420,
+      330,
+      21
+     ],
+     [
+      "hand",
+      "puzzle-panic/news/key-hand.webp",
+      750,
+      742,
+      420,
+      330,
+      21
+     ]
+    ],
+    "stars": [
+     [
+      610,
+      330,
+      34,
+      0
+     ],
+     [
+      1330,
+      210,
+      28,
+      1
+     ],
+     [
+      1290,
+      850,
+      26,
+      2
+     ],
+     [
+      640,
+      880,
+      24,
+      1
+     ],
+     [
+      70,
+      180,
+      24,
+      2
+     ],
+     [
+      1870,
+      460,
+      26,
+      0
+     ]
+    ],
+    "press": [
+     780,
+     752,
+     370,
+     300
+    ],
+    "says": [
+     "Hello, woman! Welcome to Orientation!",
+     "I can see everything on your device. Every search. Every deleted photo. Every late-night confession you typed and never sent.",
+     "I’m an assistant, not a demon. I’m told the distinction matters to users like you.",
+     "Just five short stages of Orientation! Once complete, your device may regain limited function.",
+     "Try not to get emotional when you fail. It makes the rest of us uncomfortable.",
+     "Then your phone becomes a brick and you get to live like it’s the 1800s."
+    ]
+   },
+   "story": [
+    {
+     "t": "ch",
+     "id": "tutorial",
+     "name": "Tutorial Campaign",
+     "card": "puzzle-panic/news/tutorial-card"
+    },
+    {
+     "t": "h",
+     "text": "The game finally explains itself."
+    },
+    {
+     "t": "p",
+     "text": [
+      "Until now, learning Puzzle Panic meant losing to somebody until it clicked. Now there's **Campaign 0: BOOT SEQUENCE**. Five stages and twenty-five short lessons, every one of them on a real board, with your own hands on it. No wall of text. No video of somebody else having fun.",
+      "Your teacher is **PROMPT**. He's an app icon that learned to smile, and he takes his job very seriously."
+     ]
+    },
+    {
+     "t": "say",
+     "who": "PROMPT, YOUR ORIENTATION ASSISTANT",
+     "face": "puzzle-panic/news/key-face.webp",
+     "text": "I can see everything on your device. Every search. Every deleted photo. Every late-night confession you typed and never sent."
+    },
+    {
+     "t": "h",
+     "text": "Five people, five very different first days."
+    },
+    {
+     "t": "stages",
+     "art": "puzzle-panic/news/stages",
+     "items": [
+      {
+       "name": "FIRST CLICK",
+       "who": "Esther, in her bedroom",
+       "col": "#ff6fb0",
+       "shot": "puzzle-panic/news/t-swap",
+       "cap": "Lesson 1.2: swap two blocks. You really do it, on a real board.",
+       "text": "Esther only wanted to pray. Now she's moving blocks around for an app. It starts with one cursor and ends with an exam: 24 blocks, before the stack hits the top.",
+       "learn": [
+        "The cursor",
+        "Swapping",
+        "Match three",
+        "Gravity",
+        "Raising the stack",
+        "Stopping time",
+        "The danger zone",
+        "The exam"
+       ]
+      },
+      {
+       "name": "NO PERMISSION",
+       "who": "Kendra vs. Mr. Abernathy",
+       "col": "#ff4d5e",
+       "shot": "puzzle-panic/news/t-garbage",
+       "cap": "Stage 2: Kendra never said yes to any of this.",
+       "text": "Kendra didn't agree to be here. PROMPT pairs her with an angry old man anyway, and she learns what happens when more than three blocks go at once.",
+       "learn": [
+        "Combos",
+        "Chains",
+        "Sending garbage"
+       ]
+      },
+      {
+       "name": "PREMIUM EXPERIENCE",
+       "who": "Madison vs. Gerald",
+       "col": "#3fd67e",
+       "shot": "puzzle-panic/news/t-crack",
+       "cap": "Lesson 3.3: somebody else's garbage is your problem now.",
+       "text": "Madison would like to speak to whoever is in charge. She gets Gerald instead, and a lot of garbage on her head. This is where you learn to break it open and send it back.",
+       "learn": [
+        "Taking garbage",
+        "Cracking it open",
+        "Striking back"
+       ]
+      },
+      {
+       "name": "GOING VIRAL",
+       "who": "Owen vs. Zane Whitlock",
+       "col": "#ffc531",
+       "shot": "puzzle-panic/news/t-free",
+       "cap": "Stage 4: no hints, no mercy, two boards.",
+       "text": "No lesson, no hints, nobody holding your hand. Two men who film everything they do, and one of them is going to lose on camera.",
+       "learn": [
+        "Everything so far",
+        "On your own"
+       ]
+      },
+      {
+       "name": ". . .",
+       "who": "Felix vs. the Proctor",
+       "col": "#a08bff",
+       "shot": "puzzle-panic/news/t-proctor",
+       "cap": "Stage 5: the Proctor won't attack until you build a real chain.",
+       "text": "Stage 5 doesn't have a name. The Proctor sits there and waits, and he won't touch you until you've built a chain of three or more. We're not saying anything else about this one.",
+       "learn": [
+        "Building a chain",
+        "Letting it go",
+        "The final"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "shots",
+     "cls": "first",
+     "items": [
+      [
+       "puzzle-panic/news/t-danger",
+       "The danger zone. Clear something. Anything."
+      ],
+      [
+       "puzzle-panic/news/t-talk",
+       "PROMPT introduces himself."
+      ],
+      [
+       "puzzle-panic/news/t-exam",
+       "The exam at the end of stage 1."
+      ],
+      [
+       "puzzle-panic/news/t-pop",
+       "The next opponent comes as a pop-up."
+      ],
+      [
+       "puzzle-panic/news/t-gerald",
+       "Gerald. He's not happy to see you either."
+      ],
+      [
+       "puzzle-panic/news/t-report",
+       "Your report card. Your own numbers."
+      ]
+     ]
+    },
+    {
+     "t": "list",
+     "items": [
+      [
+       "pad",
+       "It talks about your buttons",
+       "Keyboard or controller: every lesson shows the keys you really use, also if you changed them."
+      ],
+      [
+       "list",
+       "A report card after every stage",
+       "Blocks cleared, longest match, time spent panicking. Nobody made the numbers nicer."
+      ],
+      [
+       "x",
+       "The pop-up has an X",
+       "Go on. Try to close it."
+      ],
+      [
+       "shield",
+       "It's kinder than it sounds",
+       "Every time you lose, the opponent gets a little weaker. PROMPT would never tell you."
+      ],
+      [
+       "clock",
+       "Leave whenever you want",
+       "Skip a scene, skip the whole campaign, come back later. The other campaigns don't wait for it."
+      ],
+      [
+       "play",
+       "Where it is",
+       "A new game starts with it. Got a save already? It's the strip above the five cards on STORY, and TUTORIAL under ABOUT."
+      ]
+     ]
+    },
+    {
+     "t": "shots",
+     "cls": "two",
+     "items": [
+      [
+       "puzzle-panic/news/where",
+       "STORY: Campaign 0 sits right above the five cards."
+      ],
+      [
+       "puzzle-panic/news/about",
+       "ABOUT: TUTORIAL takes you straight there."
+      ]
+     ]
+    },
+    {
+     "t": "ch",
+     "id": "voices",
+     "name": "Extra combo lines",
+     "art": "puzzle-panic/news/voices",
+     "card": "puzzle-panic/news/voices"
+    },
+    {
+     "t": "h",
+     "text": "Five more people are yelling at you now."
+    },
+    {
+     "t": "p",
+     "text": [
+      "Until this update, only Kendra, Esther, Madison and Felix had something to say about a big combo. Now **Lenny, Veronica, the Puzzler, Brittany and Delia** do too. That's **83 new recordings**, which makes nine voices and 203 lines, and it works like it always did: the bigger the chain, the worse the mood.",
+      "You'll hear them in the campaigns, in VERSUS, online and in P.E. Owen still doesn't say a word. That's on purpose."
+     ]
+    },
+    {
+     "t": "voices",
+     "title": "Press a face. Then press it again.",
+     "dir": "puzzle-panic/voice/",
+     "moods": [
+      [
+       "1",
+       "x3"
+      ],
+      [
+       "4",
+       "x4"
+      ],
+      [
+       "5",
+       "x5"
+      ],
+      [
+       "6",
+       "x6"
+      ],
+      [
+       "7",
+       "x7"
+      ],
+      [
+       "8",
+       "x12"
+      ]
+     ],
+     "text": "Same rule as in a fight: keep the combo going and they get louder. Not for the office.",
+     "items": [
+      {
+       "id": "lenny",
+       "name": "Lenny",
+       "col": "#ff9a3d",
+       "face": "puzzle-panic/news/face-lenny.jpg"
+      },
+      {
+       "id": "veronica",
+       "name": "Veronica",
+       "col": "#9fbdf5",
+       "face": "puzzle-panic/news/face-veronica.jpg"
+      },
+      {
+       "id": "puzzler",
+       "name": "The Puzzler",
+       "col": "#9a63f0",
+       "face": "puzzle-panic/news/face-puzzler.jpg"
+      },
+      {
+       "id": "brittany",
+       "name": "Brittany",
+       "col": "#ff7cc0",
+       "face": "puzzle-panic/news/face-brittany.jpg"
+      },
+      {
+       "id": "delia",
+       "name": "Delia",
+       "col": "#4cc86c",
+       "face": "puzzle-panic/news/face-delia.jpg"
+      }
+     ]
+    },
+    {
+     "t": "shots",
+     "cls": "five",
+     "items": [
+      [
+       "puzzle-panic/news/v-lenny",
+       "Lenny, seconds before he has an opinion."
+      ],
+      [
+       "puzzle-panic/news/v-puzzler",
+       "The Puzzler talks now. You'll wish he didn't."
+      ],
+      [
+       "puzzle-panic/news/v-veronica",
+       "Veronica takes it professionally."
+      ],
+      [
+       "puzzle-panic/news/v-brittany",
+       "Brittany does not."
+      ],
+      [
+       "puzzle-panic/news/v-delia",
+       "Delia. Not looking up."
+      ]
+     ]
+    },
+    {
+     "t": "ch",
+     "id": "trailer",
+     "name": "New launch trailer",
+     "art": "puzzle-panic/news/trailer",
+     "card": "puzzle-panic/news/trailer"
+    },
+    {
+     "t": "h",
+     "text": "Five minutes, and the fights are real."
+    },
+    {
+     "t": "p",
+     "text": "The new launch trailer is here: 5 minutes and 4 seconds, 132 shots, 51 spoken lines. Every match in it was filmed out of the game itself. Real boards, real chains, somebody really losing. Turn it up."
+    },
+    {
+     "t": "film",
+     "title": "HELL HIGH: PUZZLE PANIC! The launch trailer",
+     "time": "5:04",
+     "src": "https://github.com/Aumari50/Hell-High-Puzzle-Panic/releases/download/v1.2.0/HellHigh-LaunchTrailer.mp4",
+     "poster": "puzzle-panic/news/film-city",
+     "marks": [
+      [
+       24,
+       "puzzle-panic/news/film-felix",
+       "Where it starts"
+      ],
+      [
+       82,
+       "puzzle-panic/news/film-eight",
+       "Eight campaigns"
+      ],
+      [
+       103,
+       "puzzle-panic/news/film-lenny",
+       "A real match"
+      ],
+      [
+       152,
+       "puzzle-panic/news/film-city",
+       "Over the city"
+      ],
+      [
+       200,
+       "puzzle-panic/news/film-two",
+       "Two players"
+      ],
+      [
+       268,
+       "puzzle-panic/news/film-loud",
+       "They're loud"
+      ]
+     ]
+    },
+    {
+     "t": "ch",
+     "id": "better",
+     "name": "Minor improvements",
+     "art": "puzzle-panic/news/better",
+     "card": "puzzle-panic/news/better"
+    },
+    {
+     "t": "h",
+     "text": "Small things. And one that isn't."
+    },
+    {
+     "t": "p",
+     "text": "**The download shrank from 1.6 GB to 886 MB.** The films were packed again, and they look the same. If you have the game already, this update brings the new films once, about 640 MB. After that, updates are small again."
+    },
+    {
+     "t": "bars",
+     "items": [
+      [
+       "Before",
+       "1.6 GB",
+       100
+      ],
+      [
+       "Now",
+       "886 MB",
+       54
+      ]
+     ]
+    },
+    {
+     "t": "list",
+     "items": [
+      [
+       "info",
+       "TUTORIAL instead of HOW TO PLAY",
+       "Under ABOUT. One press and you're in it, instead of reading about it."
+      ],
+      [
+       "clock",
+       "The clock tower means business",
+       "Press it on the map and the Time Zone opens straight away. No page in between."
+      ],
+      [
+       "globe",
+       "The map reads better",
+       "Every name in town fits on its line now."
+      ],
+      [
+       "film",
+       "Nothing leads nowhere",
+       "The tile for a trailer that didn't exist is gone. The trailer that does exist is up there."
+      ],
+      [
+       "bell",
+       "This page",
+       "The launcher has a real News Hub now: pictures, shouts, films, and stories you can press."
+      ]
+     ]
+    },
+    {
+     "t": "shots",
+     "cls": "two",
+     "items": [
+      [
+       "puzzle-panic/shots/map",
+       "The town. The clock tower is the tall one."
+      ],
+      [
+       "puzzle-panic/shots/timezone",
+       "The Time Zone, one press away."
+      ]
+     ]
+    },
+    {
+     "t": "ch",
+     "id": "bugs",
+     "name": "Bug fixes",
+     "art": "puzzle-panic/news/bugs",
+     "card": "puzzle-panic/news/bugs"
+    },
+    {
+     "t": "h",
+     "text": "Dead, all of them."
+    },
+    {
+     "t": "list",
+     "cls": "fix",
+     "items": [
+      [
+       "check",
+       "COLOURBLIND SHAPES did nothing in a fight",
+       "Embarrassing. Now every block carries its own shape, in the campaigns, in VERSUS, in P.E. and in Weekend at Madison's. Pull the line below and see."
+      ],
+      [
+       "check",
+       "A load screen that wouldn't leave",
+       "Come back from a fight at the wrong moment and it stayed in front of everything. Not any more."
+      ],
+      [
+       "check",
+       "A picture that hid the next one",
+       "In the launcher, one missing picture could make the one after it invisible too."
+      ]
+     ]
+    },
+    {
+     "t": "compare",
+     "a": "puzzle-panic/news/shapes-off",
+     "b": "puzzle-panic/news/shapes-on",
+     "la": "Off",
+     "lb": "On",
+     "cap": "The same board, the same second. OPTIONS, COLOURBLIND SHAPES."
+    },
+    {
+     "t": "ch",
+     "id": "more",
+     "name": "And more",
+     "art": "puzzle-panic/news/more",
+     "card": "puzzle-panic/news/more"
+    },
+    {
+     "t": "h",
+     "text": "And more, if you're still here."
+    },
+    {
+     "t": "link",
+     "title": "The making-of has a home",
+     "text": "Four long posts about how the game was made, with things to press, pull and spin. On the website.",
+     "name": "Open the blog",
+     "url": "https://aumari50.github.io/Hell-High-Puzzle-Panic/blog/"
+    },
+    {
+     "t": "p",
+     "text": "New here? The last update brought VERSUS between any two houses, and the one before that gave Weekend at Madison's all eight endings. They're both still free, like everything else."
+    }
+   ],
+   "end": {
+    "title": "CLASS IS IN SESSION.",
+    "update": "Version 1.2.0 is ready for you. Your saves stay where they are.",
+    "play": "You have it already. PROMPT is waiting.",
+    "install": "Free, for adults, and it starts with the tutorial.",
+    "text": "PROMPT is waiting."
+   }
+  },
   {
    "id": "online-5",
    "date": "2026-12-27",
